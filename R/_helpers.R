@@ -1,21 +1,13 @@
-# _helpers.R ----------------------------------------------------------------
-# Shared utilities for fitting/evaluating models. Sourced by 04_ and 05_.
-# ---------------------------------------------------------------------------
-
 suppressPackageStartupMessages({
   library(dplyr); library(rpart); library(partykit); library(randomForest)
   library(ranger); library(xgboost); library(MASS); library(nnet)
   library(VIM)
 })
 
-# ---- Imputation methods ---------------------------------------------------
-# Method 1: median for numeric, mode for factor (na.roughfix from randomForest)
 impute_median_mode <- function(df) {
   randomForest::na.roughfix(as.data.frame(df))
 }
 
-# Method 2: median/mode imputation, plus a binary "_was_missing" flag for
-# every numeric column that contained NAs.
 impute_with_indicators <- function(df) {
   df <- as.data.frame(df)
   num_cols <- names(df)[sapply(df, is.numeric)]
@@ -28,8 +20,6 @@ impute_with_indicators <- function(df) {
   randomForest::na.roughfix(df)
 }
 
-# Method 3: introduce an explicit "Missing" level for factor variables, then
-# median-impute numeric.
 impute_missing_level <- function(df) {
   df <- as.data.frame(df)
   for (j in seq_along(df)) {
@@ -48,9 +38,6 @@ impute_missing_level <- function(df) {
   randomForest::na.roughfix(df)
 }
 
-# Train/test-safe imputation. The simple helpers above are convenient for
-# fitting on a single full data set, but split-sample evaluation must learn
-# medians, modes, and factor levels on the training half only.
 modal_value <- function(x) {
   x <- x[!is.na(x)]
   if (!length(x)) return(NA_character_)
@@ -133,12 +120,6 @@ one_se_cp <- function(tree) {
   cp_tab[eligible[1], "CP"]
 }
 
-# ---- Modeling wrappers ----------------------------------------------------
-# Each wrapper takes a training set and a test set (both data frames including
-# the target column under name `target`) and returns a numeric vector of
-# predicted P(target == positive_class) on the test set.
-# ---------------------------------------------------------------------------
-
 fit_predict_glm <- function(train, test, target = "Diabetes",
                             positive = "Yes") {
   fmla <- as.formula(paste(target, "~ ."))
@@ -172,8 +153,7 @@ fit_predict_ctree <- function(train, test, target = "Diabetes",
 
 fit_predict_rf <- function(train, test, target = "Diabetes",
                            positive = "Yes") {
-  # randomForest cannot handle NA in predictors and does not handle
-  # categorical variables with > 53 levels -- we have already imputed.
+
   fmla <- as.formula(paste(target, "~ ."))
   m <- randomForest::randomForest(fmla, data = train, ntree = 500)
   predict(m, newdata = test, type = "prob")[, positive]
@@ -187,12 +167,11 @@ fit_predict_ranger <- function(train, test, target = "Diabetes",
   predict(m, data = test)$predictions[, positive]
 }
 
-# xgboost needs a numeric matrix. We one-hot-encode factors using model.matrix.
 .make_xgb_matrix <- function(train, test, target) {
   fmla <- as.formula(paste(target, "~ . - 1"))
   Xtr <- model.matrix(fmla, data = train)
   Xte <- model.matrix(fmla, data = test)
-  # Align columns: keep only those present in both
+
   common <- intersect(colnames(Xtr), colnames(Xte))
   list(Xtr = Xtr[, common, drop = FALSE],
        Xte = Xte[, common, drop = FALSE])
@@ -214,7 +193,7 @@ fit_predict_xgb <- function(train, test, target = "Diabetes",
 
 fit_predict_nn <- function(train, test, target = "Diabetes",
                            positive = "Yes") {
-  # Single-hidden-layer neural net via nnet. Standardize first.
+
   num_cols <- names(train)[sapply(train, is.numeric)]
   mu <- sapply(train[num_cols], mean, na.rm = TRUE)
   sg <- sapply(train[num_cols], sd,   na.rm = TRUE)
@@ -229,7 +208,6 @@ fit_predict_nn <- function(train, test, target = "Diabetes",
   as.numeric(predict(m, newdata = test, type = "raw"))
 }
 
-# ---- Evaluation -----------------------------------------------------------
 classify_at <- function(prob, thresh = 0.5,
                         levels = c("No", "Yes")) {
   factor(ifelse(prob > thresh, levels[2], levels[1]), levels = levels)
@@ -241,8 +219,6 @@ err_rate <- function(prob, truth, thresh = 0.5,
   mean(yhat != truth)
 }
 
-# Balanced error: average of class-conditional misclassification rates.
-# More informative than overall error when classes are imbalanced.
 bal_err <- function(prob, truth, thresh = 0.5,
                     levels = c("No", "Yes")) {
   yhat <- classify_at(prob, thresh, levels)

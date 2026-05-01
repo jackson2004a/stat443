@@ -1,19 +1,15 @@
-# macOS
 .DS_Store
 
-# R session state
 .Rhistory
 .RData
 .Ruserdata
 .Rproj.user/
 
-# IDE
 .vscode/
 
-# GUIDE binary (platform-specific, download per README)
 guide/guide
 guide/guide.zip
 
-# Editor / OS junk
 *~
 *.swp
+report/report.tex

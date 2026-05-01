@@ -1,9 +1,3 @@
-# 06_make_report.R ----------------------------------------------------------
-# Build the figures and tables that the final report consumes. Reads CSVs
-# produced by 04_ and 05_ from output/ and writes PNGs / formatted tables
-# back into output/.
-# ---------------------------------------------------------------------------
-
 suppressPackageStartupMessages({
   library(dplyr); library(ggplot2); library(tidyr)
   library(patchwork); library(knitr); library(kableExtra)
@@ -11,11 +5,9 @@ suppressPackageStartupMessages({
 
 dir.create("output", showWarnings = FALSE)
 
-# ---- Method comparison plots ---------------------------------------------
 res_long <- read.csv("output/split_sample_results.csv")
 summ     <- read.csv("output/split_sample_summary.csv")
 
-# Order methods by mean balanced error so the boxplot is read top-to-bottom
 ord <- summ |> arrange(bal_mean) |> pull(method)
 res_long$method <- factor(res_long$method, levels = ord)
 
@@ -41,10 +33,6 @@ p_box_auc <- ggplot(res_long, aes(method, auc)) +
   theme_minimal()
 ggsave("output/cmp_auc_box.png", p_box_auc, width = 7, height = 4.5, dpi = 150)
 
-# Mean +/- SE bar chart for AUC.
-# Start the AUC axis at 0.5 so the differences between RF, ranger, xgboost,
-# logistic, etc. are visible. Without this the RPART bar (~0.51) compresses
-# the rest of the methods into nearly identical-looking bars.
 p_auc_bar <- ggplot(summ,
                     aes(reorder(method, auc_mean), auc_mean)) +
   geom_col(fill = "#5fa56b") +
@@ -56,7 +44,6 @@ p_auc_bar <- ggplot(summ,
   theme_minimal()
 ggsave("output/cmp_auc_bar.png", p_auc_bar, width = 7, height = 4.5, dpi = 150)
 
-# ---- Imputation comparison plot ------------------------------------------
 imp_long <- read.csv("output/imputation_comparison.csv")
 imp_summ <- read.csv("output/imputation_summary.csv")
 
@@ -67,9 +54,6 @@ p_imp <- ggplot(imp_long, aes(imputation, auc, fill = imputation)) +
   theme_minimal() + theme(legend.position = "none")
 ggsave("output/cmp_imputation.png", p_imp, width = 6, height = 4.5, dpi = 150)
 
-# ---- GUIDE importance bar chart, if available ----------------------------
-# GUIDE writes its scaled importance scores to imp.scr. We parse the file if
-# GUIDE has been run; otherwise we skip silently.
 imp_scr <- "guide/imp.scr"
 if (file.exists(imp_scr)) {
   scr <- tryCatch(
@@ -92,7 +76,6 @@ if (file.exists(imp_scr)) {
   }
 }
 
-# ---- Formatted summary tables (CSV + Markdown) ---------------------------
 fmt <- function(x, d = 3) sprintf(paste0("%.", d, "f"), x)
 
 methods_table <- summ |>
@@ -123,10 +106,6 @@ writeLines(
   "output/imputation_table.md"
 )
 
-# ---- Extract first few levels of the GUIDE single tree -------------------
-# cls.out contains a human-readable tree dump starting at the line
-# "Classification tree:". We grab the first ~25 lines after that header so
-# the report can include the top of the tree without rendering 50 leaves.
 cls_out <- "guide/cls.out"
 if (file.exists(cls_out)) {
   txt <- readLines(cls_out)
@@ -139,7 +118,6 @@ if (file.exists(cls_out)) {
   }
 }
 
-# ---- Try to render cls.tex to PNG if a LaTeX engine is available ---------
 cls_tex <- "guide/cls.tex"
 if (file.exists(cls_tex)) {
   ok <- requireNamespace("tinytex", quietly = TRUE) && tinytex::is_tinytex()

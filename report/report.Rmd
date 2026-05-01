@@ -546,14 +546,13 @@ source of this report) is available at
 The pipeline is reproducible from a clean checkout via:
 
 ```
-source("R/00_setup.R")          # install / load packages
-source("R/01_load_data.R")      # build the analysis dataset
-source("R/02_eda.R")            # EDA figures
-source("R/03_guide_export.R")   # build GUIDE input files
-# (run guide/cls.in, guide/imp.in, guide/forest.in from a terminal)
-source("R/04_models.R")         # fit every model once on the full data
-source("R/05_split_sample.R")   # 50-replicate split-sample evaluation
-source("R/06_make_report.R")    # build the figures used in this report
+source("R/00_setup.R")
+source("R/01_load_data.R")
+source("R/02_eda.R")
+source("R/03_guide_export.R")
+source("R/04_models.R")
+source("R/05_split_sample.R")
+source("R/06_make_report.R")
 ```
 
 The exact session info at compile time is below.

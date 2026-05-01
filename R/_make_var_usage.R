@@ -4,7 +4,6 @@ suppressPackageStartupMessages({
 
 txt <- readLines("guide/cls.out")
 
-# Locate the structured tree-node table block
 hdr <- grep("^\\s*Node\\s+Total\\s+Train\\s+Predicted", txt)
 if (!length(hdr)) stop("could not locate tree-node table in cls.out")
 end <- grep("Number of terminal nodes of final tree", txt)
@@ -12,7 +11,6 @@ end <- end[end > hdr[1]][1]
 body <- txt[(hdr[1] + 2):(end - 1)]
 body <- body[nzchar(trimws(body))]
 
-# Each row: <label>  <total>  <train>  <pred>  <cost>  <splitvar> [interact]
 parsed <- str_match(
   body,
   "^\\s*([0-9]+)(T)?\\s+\\d+\\s+\\d+\\s+\\S+\\s+[0-9eE+\\-.]+\\s+(\\S+)\\s*(\\S*)?\\s*$"

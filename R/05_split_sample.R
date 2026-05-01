@@ -1,19 +1,3 @@
-# 05_split_sample.R ---------------------------------------------------------
-# Repeated split-sample evaluation. For each replicate we draw a 50/50
-# train/test split, fit every model on the training half, and record
-# overall-error / balanced-error / AUC on the test half.
-#
-# We additionally compare three missing-value treatments:
-#   "median"      : median for numeric, mode for factor
-#   "indicators"  : median/mode + a binary "_NA" flag for every numeric column
-#   "miss_level"  : keep numeric NAs imputed by median, factors get a
-#                   "Missing" level
-# applied to the GLM baseline. For the main comparison, methods that cannot
-# consume missing values are evaluated with median/mode imputation plus
-# missingness indicators. The imputation rules are learned on the training half
-# and then applied to the test half.
-# ---------------------------------------------------------------------------
-
 suppressPackageStartupMessages({
   library(dplyr); library(ggplot2); library(tidyr); library(pROC)
 })
@@ -26,13 +10,11 @@ nh <- readRDS("data/nhanes_cls.rds")
 target  <- "Diabetes"
 positive <- "Yes"
 
-NSIM <- 50              # change to 5 or 10 for a quick smoke test
+NSIM <- 50
 N    <- nrow(nh)
 
-# Simple progress bar
 pb <- txtProgressBar(min = 0, max = NSIM, style = 3)
 
-# Method labels used both in the inner loop and in the result table.
 methods <- c("GLM", "LDA", "RPART", "CTREE", "RF", "RANGER", "XGB", "NN")
 imp_methods <- c("median", "indicators", "miss_level")
 
@@ -40,19 +22,16 @@ results <- list()
 imp_results <- list()
 
 for (s in seq_len(NSIM)) {
-  # --- Split ---
+
   in_train <- sample.int(N, size = floor(N / 2))
   tr_raw <- nh[ in_train, ]
   te_raw <- nh[-in_train, ]
 
-  # Non-tree baselines and forest/boosting methods get train-learned
-  # median/mode imputation plus missing-value indicators.
   main_imp <- fit_imputer(tr_raw, target = target, method = "indicators")
   tr <- apply_imputer(tr_raw, main_imp)
   te <- apply_imputer(te_raw, main_imp)
   truth <- te_raw[[target]]
 
-  # ---- Fit / predict each method ---------------------------------------
   preds <- list(
     GLM    = tryCatch(fit_predict_glm(tr, te, target, positive), error = function(e) NA),
     LDA    = tryCatch(fit_predict_lda(tr, te, target, positive), error = function(e) NA),
@@ -74,7 +53,6 @@ for (s in seq_len(NSIM)) {
     )
   }
 
-  # ---- Missing-value method comparison (GLM only, for clarity) ---------
   for (im in imp_methods) {
     spec <- fit_imputer(tr_raw, target = target, method = im)
     tr_im <- apply_imputer(tr_raw, spec)
@@ -102,7 +80,6 @@ imp_results <- bind_rows(imp_results)
 write.csv(results,     "output/split_sample_results.csv",     row.names = FALSE)
 write.csv(imp_results, "output/imputation_comparison.csv",    row.names = FALSE)
 
-# ---- Summary tables -------------------------------------------------------
 summ <- results |>
   group_by(method) |>
   summarise(

@@ -1,8 +1,3 @@
-# 02_eda.R ------------------------------------------------------------------
-# Descriptive stats + missing-value patterns + univariate distributions.
-# Used in the "Data" section of the report.
-# ---------------------------------------------------------------------------
-
 suppressPackageStartupMessages({
   library(ggplot2); library(dplyr); library(tidyr)
   library(VIM); library(naniar); library(patchwork)
@@ -11,7 +6,6 @@ suppressPackageStartupMessages({
 dir.create("output", showWarnings = FALSE)
 nh_cls <- readRDS("data/nhanes_cls.rds")
 
-# ---- 1. Missing-value pattern matrix --------------------------------------
 png("output/missing_pattern.png", width = 1100, height = 700, res = 110)
 VIM::aggr(
   nh_cls,
@@ -21,7 +15,6 @@ VIM::aggr(
 )
 dev.off()
 
-# ---- 2. Bar chart of missing percentage per variable ----------------------
 miss_df <- naniar::miss_var_summary(nh_cls) |>
   filter(pct_miss > 0)
 
@@ -32,7 +25,6 @@ p_miss <- ggplot(miss_df, aes(reorder(variable, pct_miss), pct_miss)) +
   theme_minimal()
 ggsave("output/missing_pct.png", p_miss, width = 7, height = 5, dpi = 150)
 
-# ---- 3. Numeric-variable distributions, split by Diabetes -----------------
 num_vars <- nh_cls |> select(where(is.numeric)) |> names()
 long <- nh_cls |>
   select(Diabetes, all_of(num_vars)) |>
@@ -46,7 +38,6 @@ p_num <- ggplot(long, aes(x = val, fill = Diabetes)) +
   labs(title = "Numeric predictors by Diabetes status")
 ggsave("output/num_dist.png", p_num, width = 11, height = 8, dpi = 150)
 
-# ---- 4. Categorical-variable proportions ----------------------------------
 cat_vars <- nh_cls |> select(where(~ is.factor(.) || is.character(.))) |>
   select(-Diabetes) |> names()
 
@@ -65,7 +56,6 @@ if (length(cat_vars)) {
   ggsave("output/cat_dist.png", p_cat, width = 11, height = 9, dpi = 150)
 }
 
-# ---- 5. Variable summary table --------------------------------------------
 sum_tab <- tibble(
   variable = names(nh_cls),
   type     = sapply(nh_cls, function(x) class(x)[1]),
@@ -74,7 +64,6 @@ sum_tab <- tibble(
 )
 write.csv(sum_tab, "output/var_summary.csv", row.names = FALSE)
 
-# ---- 6. Class balance plot (used in report) -------------------------------
 p_balance <- nh_cls |>
   count(Diabetes) |>
   mutate(pct = n / sum(n)) |>
