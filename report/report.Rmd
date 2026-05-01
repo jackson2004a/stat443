@@ -1,0 +1,563 @@
+---
+title: "Predicting Diabetes Status from NHANES Survey Data: A Comparison of GUIDE with Classical and Modern Classifiers"
+author: "Congqi Bai"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  pdf_document:
+    toc: true
+    number_sections: true
+    fig_caption: true
+    keep_tex: false
+geometry: margin=1in
+fontsize: 11pt
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE, warning = FALSE, message = FALSE,
+  fig.align = "center", out.width = "85%"
+)
+suppressPackageStartupMessages({
+  library(dplyr); library(knitr); library(kableExtra)
+})
+out <- function(p) file.path("..", "output", p)
+```
+
+# Abstract
+
+This project predicts adult diabetes status using the CRAN `NHANES`
+teaching data set, a real CDC/NCHS NHANES-derived data set resampled from
+the 2009-2010 and 2011-2012 survey cycles. I chose this data set because
+it fits the main themes of STAT 443: it has a moderate sample size
+($n=7,479$ after restricting to adults with observed diabetes status),
+28 mixed numeric and categorical predictors, naturally occurring missing
+values, and a highly imbalanced binary response (about 10% diabetic).
+I did not add any missing values. The missing values in the selected
+variables mainly come from survey skip logic in lifestyle questions such
+as smoking, physical activity, and alcohol use, plus smaller amounts of
+missing examination and laboratory measurements.
+
+The initial objectives were: (1) to compare GUIDE with both classical and
+modern classification methods, (2) to study whether different practical
+imputation rules change the conclusions, and (3) to interpret which
+variables are repeatedly selected as important for diabetes prediction.
+GUIDE was run in three modes: a single 10-fold-CV-pruned classification
+tree, variable-importance scoring, and a 500-tree GUIDE forest with OOB
+error. For comparison, I evaluated logistic regression, LDA, RPART,
+CTREE, randomForest, ranger, xgboost, and a one-hidden-layer neural
+network.
+
+Because many methods cannot fit data with `NA` values, missingness was
+handled carefully. RPART, CTREE, and GUIDE were fit on the raw data in
+the implementations used here. GLM, LDA, randomForest, ranger, xgboost,
+and the neural net used median/mode imputation plus missingness
+indicator variables. The imputation rules were learned only from the
+training half of each split and then applied to the test half, so no test
+information leaked into model fitting. I also compared three imputation
+rules for logistic regression -- median/mode, median/mode plus
+indicators, and missing-as-a-factor-level -- to show how and why the
+chosen rule matters.
+
+The main evaluation is a Monte-Carlo split-sample experiment: 50 random
+50/50 train/test splits, with overall error, balanced error, and AUC
+reported as mean +/- SE. This directly addresses the class imbalance:
+overall error alone is misleading because predicting "No diabetes" for
+everyone already gives about 90% accuracy. The strongest AUCs came from
+the forest methods, with the best AUC
+`r {x <- read.csv(out('split_sample_summary.csv')); sprintf('%.3f', max(x$auc_mean))}`;
+xgboost had the best balanced error
+`r {x <- read.csv(out('split_sample_summary.csv')); sprintf('%.3f', min(x$bal_mean))}`.
+The single GUIDE tree remained useful for interpretation, producing 50
+terminal nodes and GUIDE-specific split features such as missing-aware
+`<=_*` rules and linear-combination splits. Age, BMI, blood pressure,
+and weight appear among the important predictors across GUIDE, random
+forest, and xgboost, although their exact order differs by method.
+Cholesterol variables are especially high in random forest and xgboost,
+while GUIDE additionally elevates structural variables such as Work and
+Education. The overlap on age, body-size, and blood-pressure variables
+is one reason I trust that the comparison is not being driven by only
+one model's variable-selection rule.
+
+\newpage
+
+# Goals and motivation
+
+Diabetes affects more than one in ten adults in the United States. This
+project uses diabetes status as a practical binary outcome for comparing
+tree-based and non-tree classification methods on a data set with mixed
+variable types, missing values, and class imbalance. The **goal** of this
+project has two main goals:
+
+1. **Prediction.** Compare a wide range of classification algorithms --
+   from classical logistic regression and linear discriminant analysis,
+   through single decision trees (RPART, CTREE, GUIDE), to modern
+   ensembles (random forest, gradient boosting) and a small neural
+   network -- on the task of predicting prevalent diabetes from the
+   National Health and Nutrition Examination Survey (NHANES).
+2. **Interpretation.** Use the GUIDE algorithm to study which variables
+   it selects for diabetes classification, and contrast the resulting
+   tree with the variable importance returned by random forest and
+   xgboost.
+
+The data are also useful for comparing methods because they have three
+features that came up repeatedly in the course:
+
+* a moderately large sample size with 28 mixed-type predictors,
+* substantial missing values in lifestyle / survey-skip-logic
+  variables, plus smaller (3-5%) missingness in lab and examination
+  measurements,
+* an imbalanced binary target (about one diabetic per ten respondents).
+
+We therefore pay particular attention to (i) how each algorithm handles
+the missing data, and (ii) how the imbalance distorts overall accuracy
+relative to balanced error and AUC.
+
+# Data
+
+## Source
+
+We use the `NHANES` package on CRAN (v2.1.0, maintainer Randall Pruim),
+which contains an educational resampled version of CDC/NCHS NHANES data
+from the 2009-2010 and 2011-2012 survey cycles. The package
+documentation describes the data as 10,000 rows resampled from
+`NHANESraw` to undo oversampling effects; the original NHANES program
+is run by the National Center for Health Statistics at the CDC. The
+data source can be checked at the [CRAN documentation page for
+`NHANES`](https://search.r-project.org/CRAN/refmans/NHANES/html/NHANES.html)
+and the [CDC/NCHS NHANES website](https://www.cdc.gov/nchs/nhanes/).
+
+## Naturally occurring missing values
+
+Every missing value used in this project is **already present in the
+source data** before any modelling step; I did not artificially insert
+any NAs. The dominant pattern is **survey skip-logic**:
+the question `SmokeNow` (do you currently smoke?) is asked only of
+respondents whose answer to `Smoke100` (have you smoked at least 100
+cigarettes in your life?) was *Yes*, so it is structurally `NA` for
+57.1% of the analysis records. The same logic produces the high NA rates
+on `PhysActiveDays` (50.7%), `AlcoholDay` (34.3%), and `AlcoholYear`
+(20.8%). The remaining NAs on lab and examination measurements
+(`DirectChol`, `TotChol`, `BPSysAve`, `BPDiaAve`, `Pulse`) are much
+smaller, about 3-5%, and come from non-response or skipped examinations.
+The original `NHANESraw` table has the same pattern and usually higher
+missingness (for example, `AlcoholDay` is 43.6% missing in `NHANESraw`
+versus 34.3% here), which is consistent with these NAs coming from the
+data source rather than from this project pipeline.
+
+## Data preparation pipeline
+
+`R/01_load_data.R` performs the following preparation steps:
+
+1. Load `NHANES` from the CRAN package; keep the columns relevant to
+   diabetes risk (`r ncol(readRDS('../data/nhanes_cls.rds')) - 1`
+   predictors plus the target).
+2. Restrict to adults ($\text{Age} \geq 18$) -- diabetes is rare in
+   children and would simply add noise to the comparison.
+3. Drop records with missing target `Diabetes` (the target is the only
+   variable for which we cannot tolerate missingness, since the
+   evaluation metrics need it).
+4. Save as `data/nhanes_cls.rds`.
+
+The final analysis dataset has $n =
+`r format(nrow(readRDS('../data/nhanes_cls.rds')), big.mark=',')`$
+individuals and 28 candidate predictors covering demographics, body
+measurements, blood pressure, cholesterol, lifestyle, and mental
+health. The class balance is heavily skewed:
+
+```{r class-balance, fig.cap="Class balance of the diabetes target."}
+knitr::include_graphics(out("class_balance.png"))
+```
+
+```{r var-summary}
+vs <- read.csv(out("var_summary.csv"))
+kable(vs, caption = "Variable list with type and missingness.",
+      booktabs = TRUE) |>
+  kable_styling(latex_options = c("striped", "scale_down"),
+                font_size = 8)
+```
+
+The missingness pattern is far from MCAR: lifestyle variables have large
+blocks of survey skip-logic missingness, and the smaller lab/examination
+missingness is correlated across variables (see the missing-value matrix
+below). Any honest comparison of classifiers therefore needs an explicit
+decision about how to treat the missing values.
+
+```{r miss, fig.cap="Missing-value matrix produced by VIM::aggr. Each row is a record; red indicates missing."}
+knitr::include_graphics(out("missing_pattern.png"))
+```
+
+```{r miss-pct, fig.cap="Percentage of missing values per variable."}
+knitr::include_graphics(out("missing_pct.png"))
+```
+
+Diabetic and non-diabetic respondents differ visibly in age, BMI,
+blood pressure, and some cholesterol measurements (figure below).
+
+```{r numdist, fig.cap="Distributions of numeric predictors split by diabetes status."}
+knitr::include_graphics(out("num_dist.png"))
+```
+
+# Methods
+
+We compare eight R-based classifiers by repeated split-sample testing,
+and run GUIDE separately for a single-tree analysis, importance scoring,
+and a GUIDE forest OOB check. I mostly used default tuning so that the
+comparison stayed focused on method type rather than hyper-parameter
+search.
+
+| Family                    | Algorithm                | Implementation       |
+|---------------------------|--------------------------|----------------------|
+| Generalized linear model  | Logistic regression      | `stats::glm`         |
+| Discriminant analysis     | Linear discriminant      | `MASS::lda`          |
+| Single tree (CART)        | RPART, pruned by 1-SE CV | `rpart`              |
+| Single tree (conditional) | CTREE                    | `partykit::ctree`    |
+| Random forest (classic)   | randomForest             | `randomForest`       |
+| Random forest (fast)      | ranger                   | `ranger`             |
+| Gradient boosting         | xgboost                  | `xgboost`            |
+| Neural network            | One hidden layer (8)     | `nnet::nnet`         |
+
+GUIDE is not included in the repeated split-sample table because each
+split would require a separate external GUIDE batch run. Instead, we
+report its 10-fold CV-pruned single tree, variable-importance scores,
+and forest OOB error from the GUIDE output files.
+
+## Missing-value treatment: how, and why each choice
+
+**Why we have to deal with missing values at all.** Several variables
+that are substantively related to diabetes risk, especially lifestyle
+variables and some examination variables, contain natural missingness.
+Listwise deletion would shrink the analysis dataset by
+about 87% (only 982 of the 7,479 records have no NA in any predictor)
+and would also change the population being analyzed, because several NAs
+come from survey skip-logic rather than random measurement failure. We
+therefore retain every record and pick a
+classifier-appropriate imputation rule.
+
+**How each algorithm gets its data.**
+
+* **Trees that can be fit with missing values in the implementations
+  used here** -- RPART, CTREE, and GUIDE -- consume the raw data
+  unchanged. This avoids imposing a separate imputation rule before
+  fitting those trees. GUIDE's output explicitly shows missing-aware
+  split directions through its "<=_*" notation.
+* **Algorithms that cannot consume NA** (GLM, LDA, randomForest,
+  ranger, xgboost, neural net) get a **median / mode imputation with
+  a missing-value indicator column for every numeric variable that
+  was originally NA**. We picked this rule, rather than `mice` or
+  `Amelia`, because (a) it does not
+  introduce randomness across replicates and keeps the comparison
+  simpler to reproduce, and (b) the
+  indicator columns let the model use the *fact* that a value was
+  missing as a feature.
+* **Avoiding leakage.** Medians, modal values, and factor levels are
+  estimated *only on the training half* of each split, then applied to
+  the test half (`fit_imputer` and `apply_imputer` in
+  `R/_helpers.R`). Imputing the full data once before splitting would
+  let test statistics flow into the training rule.
+
+**A controlled imputation comparison to isolate the imputation effect.**
+Three simple rules discussed in the course are compared *side by side on
+logistic regression* across the same 50 splits used in the main table:
+
+1. **Median / mode.** Replace numeric NAs with
+   column medians, factor NAs with the modal level. Simplest baseline.
+2. **Median / mode + missing indicators.**
+   The simple rule above plus a binary `X_NA` flag for every numeric
+   column that contained NAs. Lets the model use missingness as a
+   feature.
+3. **Missing as a level.** Numeric NAs imputed by median, factor NAs
+   assigned a new factor level called "Missing". Avoids inventing a
+   "modal" answer where none is appropriate.
+
+We deliberately fix the model class (logistic regression) so that any
+performance gap is attributable to the imputation rule rather than to
+the model. The result, reported in Section 4.2, is that the three rules
+give nearly identical AUC -- the largest gap between any pair is about
+0.003, which is small in practical terms compared to the much larger
+differences between model classes shown in Section 4.1.
+
+## Evaluation protocol -- a Monte-Carlo simulation experiment
+
+Following the recommendation in the project guidelines, we evaluate
+each classifier by a **Monte-Carlo simulation experiment** over $S = 50$
+random 50/50 train/test splits of the data. In each replicate $s$:
+
+1. Draw a uniformly random index set $\mathcal{T}_s$ of size $\lfloor n/2
+   \rfloor$ from $\{1, \dots, n\}$. Use $\mathcal{T}_s$ as the training
+   half and its complement as the test half.
+2. **Learn the imputer** on the training half only and apply it to both
+   halves (no leakage).
+3. Fit each classifier on its assigned training data: RPART, CTREE
+   consume the **raw** training half (their algorithms handle NA
+   natively); GLM, LDA, randomForest, ranger, xgboost, and the neural
+   net consume the **imputed** training half. Predictions are taken on
+   the corresponding (raw or imputed) test half.
+4. Record three performance measures on the held-out half:
+   * overall error rate at threshold 0.5,
+   * **balanced error rate** -- the unweighted mean of the two
+     class-conditional error rates, more informative than overall error
+     under class imbalance,
+   * **AUC** -- area under the ROC curve.
+
+The three measures are then averaged over the $S = 50$ splits and
+reported with their Monte-Carlo standard error
+$\widehat{\mathrm{SE}}(\bar X) = s_X / \sqrt{S}$, where $s_X$ is the
+sample SD across replicates. This split-sample design follows the
+evaluation style used repeatedly in the course comparison examples;
+$S = 50$ gives a stable enough summary for comparing the methods here.
+
+In total this experiment fits $50 \times 8 = 400$ models for the main
+comparison plus $50 \times 3 = 150$ logistic-regression fits for the
+imputation comparison, for a total of 550 evaluations -- each with its
+own training half and its own learned imputer. The full result tables
+are saved as `output/split_sample_results.csv` (401 rows including
+header) and `output/imputation_comparison.csv` (151 rows).
+
+# Results
+
+## Predictive accuracy
+
+```{r methods-table}
+mt <- read.csv(out("split_sample_summary.csv")) |>
+  arrange(bal_mean) |>
+  transmute(
+    Method = method,
+    `Error rate (SE)`     = sprintf("%.3f (%.3f)", err_mean, err_se),
+    `Balanced error (SE)` = sprintf("%.3f (%.3f)", bal_mean, bal_se),
+    `AUC (SE)`            = sprintf("%.3f (%.3f)", auc_mean, auc_se)
+  )
+kable(mt, caption = "Test-set performance averaged over 50 random splits, sorted by balanced error.",
+      booktabs = TRUE, align = c("l", "r", "r", "r"))
+```
+
+Several patterns are visible in the table above and the
+boxplots that follow:
+
+```{r cmp-bal, fig.cap="Balanced error across 50 random train/test splits."}
+knitr::include_graphics(out("cmp_bal_box.png"))
+```
+
+```{r cmp-auc, fig.cap="AUC across 50 random train/test splits."}
+knitr::include_graphics(out("cmp_auc_box.png"))
+```
+
+* **The classes are imbalanced enough that overall error is misleading.**
+  A trivial classifier that predicts "No diabetes" for everyone would
+  attain an error rate of about `r {nh <- readRDS('../data/nhanes_cls.rds'); sprintf('%.3f', mean(nh$Diabetes == 'Yes'))}`,
+  which is competitive with the trees on this metric. Balanced error and
+  AUC tell the real story.
+* **The forest methods have the strongest AUC**, with randomForest and
+  ranger ahead of the single-tree methods. Xgboost has the
+  best balanced error, so it is especially good at recovering diabetic
+  cases at the default 0.5 threshold.
+* **Logistic regression is a useful classical baseline**: its AUC is far
+  above the pruned RPART tree and close to LDA, but it still trails the
+  forest methods.
+* **Single trees underperform ensembles predictively**, but are easier
+  to read. The conservative 1-SE pruning rule makes
+  RPART especially simple on this imbalanced outcome.
+
+RPART's apparent AUC of `r {x <- read.csv(out('split_sample_summary.csv')); sprintf('%.3f', x$auc_mean[x$method == 'RPART'])}`
+deserves a comment. Under the textbook 1-SE pruning rule on this
+imbalanced outcome, the cross-validated cost curve can be flat enough
+that the 1-SE rule selects very small trees. A nearly root-only tree
+predicts only a few distinct probabilities and therefore has
+$\mathrm{AUC}$ and balanced error close to 0.5. A less aggressive rule
+(e.g., the 0-SE rule, or `cp = 0.001` without pruning) could
+yield a more detailed RPART, but we keep the 1-SE rule here because
+it is the conservative CART baseline used for this comparison. The
+single-tree results are still useful because GUIDE and CTREE use their
+own standard pruning / depth controls.
+
+```{r cmp-auc-bar, fig.cap="AUC mean (+/- SE) across 50 random splits."}
+knitr::include_graphics(out("cmp_auc_bar.png"))
+```
+
+## Effect of missing-value treatment
+
+Restricting attention to logistic regression to keep the comparison
+clean, the three imputation methods are quite close. This suggests that
+the main method ranking is not very sensitive to this preprocessing
+choice. The indicator and missing-level versions still have a practical
+advantage: they let the classifier use the fact that a value was missing.
+
+```{r imp-table}
+imp <- read.csv(out("imputation_summary.csv")) |>
+  transmute(
+    Imputation = imputation,
+    `Error rate (SE)`     = sprintf("%.3f (%.3f)", err_mean, err_se),
+    `Balanced error (SE)` = sprintf("%.3f (%.3f)", bal_mean, bal_se),
+    `AUC (SE)`            = sprintf("%.3f (%.3f)", auc_mean, auc_se)
+  )
+kable(imp, caption = "Effect of imputation strategy on logistic-regression performance, averaged over 50 splits.",
+      booktabs = TRUE, align = c("l", "r", "r", "r"))
+```
+
+```{r imp-box, fig.cap="AUC of logistic regression under three imputation strategies."}
+knitr::include_graphics(out("cmp_imputation.png"))
+```
+
+## Variable importance
+
+The GUIDE importance score (computed from `guide/imp.scr`) and the
+random-forest mean-decrease-in-accuracy score (figures below) agree that
+Age is important and that BMI, blood pressure, and Weight are useful
+predictors. Beyond that core, the two methods diverge: random forest gives high
+weight to TotChol, Height, UrineVol1, and Pulse; GUIDE instead elevates
+Work, Education, AlcoholYear, and MaritalStatus. DirectChol appears
+in the GUIDE top 10 (rank 9) and in xgboost (rank 4) but not in the
+random-forest top 10. This kind of disagreement is consistent with the
+course warning that random-forest importance can be affected by
+correlated predictors and by variables with many possible split points;
+GUIDE's testing-based importance is intended to reduce that selection
+bias.
+
+```{r rf-imp, fig.cap="randomForest importance (mean decrease in accuracy)."}
+knitr::include_graphics(out("rf_importance.png"))
+```
+
+```{r guide-imp, fig.cap="GUIDE scaled importance scores (top 20)."}
+if (file.exists(out("guide_importance.png")))
+  knitr::include_graphics(out("guide_importance.png")) else
+  cat("(Run guide/imp.in to populate this figure.)")
+```
+
+A complementary view comes from counting how many internal nodes of the
+pruned GUIDE tree use each variable as a split. This is *not* the same
+as the importance score above (which is a chi-squared statistic at the
+root); it is a structural count of which variables appear in the fitted
+tree. Age and BMI are used most often, but several other variables
+(HomeRooms, SleepHrsNight, Depressed) appear in lower nodes of the tree.
+
+```{r guide-var-usage, fig.cap="Number of internal GUIDE-tree nodes that use each variable as a split. Computed by parsing the structured tree-node table in guide/cls.out (49 internal nodes total)."}
+if (file.exists(out("guide_var_usage.png")))
+  knitr::include_graphics(out("guide_var_usage.png")) else
+  cat("(Run R/_make_var_usage.R after GUIDE has produced cls.out.)")
+```
+
+## Single-tree visualizations
+
+The pruned RPART tree, the depth-restricted CTREE, and the GUIDE tree
+(50 terminal nodes after CV pruning at 0.25 SE) all use Age and/or BMI
+near the top.
+
+```{r rpart, fig.cap="RPART tree, pruned by 1-SE CV."}
+knitr::include_graphics(out("rpart_tree.png"))
+```
+
+```{r ctree, fig.cap="CTREE classification tree (max depth 3, restricted for readability)."}
+knitr::include_graphics(out("ctree.png"))
+```
+
+The full GUIDE tree is too large to reproduce here as a figure. The
+LaTeX source is in `guide/cls.tex`; rendering it requires a LaTeX setup
+with the packages used by GUIDE, such as `pstricks`. An excerpt from
+the top of the tree (the first ~30 lines of GUIDE's textual tree dump
+in `guide/cls.out`) is reproduced below to illustrate GUIDE's signature
+features: numeric splits use the `<=_*` notation when missing values
+fall to the left, and some interior nodes use linear combinations such
+as `2.72 * AlcoholDay + Weight`, which is GUIDE-specific behaviour not
+available in RPART or CTREE.
+
+```{r guide-tree-text, results='asis'}
+if (file.exists(out("guide_tree_top.txt"))) {
+  cat("```\n")
+  cat(readLines(out("guide_tree_top.txt")), sep = "\n")
+  cat("\n```\n")
+} else {
+  cat("(Run guide/cls.in to populate this section.)\n")
+}
+```
+
+The forest version of the same model (500 GUIDE trees, see
+`guide/forest.out`) gives an OOB error of 0.0892. This is not directly
+comparable to the repeated 50/50 split-sample table above, but it gives
+a second forest-based reference point. The single GUIDE tree is less
+accurate than the forest methods, but it is easier to inspect.
+
+# Discussion
+
+**What the trees agree on.** Across RPART, CTREE, GUIDE, and the
+ensemble importance scores, Age is consistently near the top, and BMI,
+blood pressure (BPSysAve / BPDiaAve), and Weight recur across methods.
+The cholesterol variables (TotChol, DirectChol) are ranked higher by
+random forest and xgboost but only middle-ranked by GUIDE, while GUIDE
+additionally emphasises socio-economic / lifestyle variables (Work,
+Education, AlcoholYear) that the ensembles down-rank. The overlap on
+Age, BMI, blood pressure, and weight is consistent with the univariate
+plots shown in the Data section.
+
+**Why ensembles do better here.** The single trees have to represent the
+relationship with a small number of splits, while the forest and boosting
+methods average or combine many trees. That extra flexibility is a
+reasonable explanation for the AUC gap between the ensembles and the
+single-tree methods in this data set.
+
+**Why GUIDE is still useful.** The single GUIDE tree has a 10-fold
+cross-validated error around 0.09 and is easier to inspect than xgboost.
+It is therefore useful for interpretation, while the forest
+and boosting methods are preferable if the only goal is predictive
+accuracy.
+
+**Limitations.** Three caveats are worth noting:
+
+1. We did not perform formal hyper-parameter tuning. Different choices
+   of `max_depth`, `eta`, `subsample`, or forest parameters could change
+   the exact rankings.
+2. We use the resampled `NHANES` teaching data rather than the original
+   weighted `NHANESraw` files. This is appropriate for a methodological
+   class project, but official public-health inference should use the
+   original NHANES files with survey weights and design variables.
+3. The "diabetes" label in NHANES records whether a participant reported
+   being told by a health professional that they had diabetes. That is a
+   useful outcome for this project, but it is not the same as a complete
+   clinical diagnosis based on lab measurements.
+
+# Conclusion
+
+On NHANES diabetes prediction with 28 mixed-type predictors and
+substantial missingness, random forest, ranger, and xgboost have the
+best test-set AUCs, while the single GUIDE tree is easier to interpret.
+Logistic regression remains a useful baseline under simple train-set
+imputation. The comparison illustrates two themes from the course:
+importance scores can differ across tree methods, and GUIDE remains
+useful when interpretability matters even if ensembles win on AUC.
+
+# References
+
+* Loh, W.-Y. (2002). Regression trees with unbiased variable selection
+  and interaction detection. *Statistica Sinica*, 12, 361-386.
+* Loh, W.-Y. (2009). Improving the precision of classification trees.
+  *Annals of Applied Statistics*, 3, 1710-1737.
+* Hothorn, T., Hornik, K., and Zeileis, A. (2006). Unbiased recursive
+  partitioning: a conditional inference framework. *Journal of
+  Computational and Graphical Statistics*, 15, 651-674.
+* Pruim, R. (2015). NHANES: Data from the US National Health and
+  Nutrition Examination Study. R package version 2.1.0,
+  <https://cran.r-project.org/package=NHANES>.
+* CDC / National Center for Health Statistics. National Health and
+  Nutrition Examination Survey. <https://www.cdc.gov/nchs/nhanes/>.
+
+# Appendix: code
+
+The full project (all R scripts, GUIDE inputs/outputs, figures, and the
+source of this report) is available at
+<https://github.com/jackson2004a/stat443>.
+The pipeline is reproducible from a clean checkout via:
+
+```
+source("R/00_setup.R")          # install / load packages
+source("R/01_load_data.R")      # build the analysis dataset
+source("R/02_eda.R")            # EDA figures
+source("R/03_guide_export.R")   # build GUIDE input files
+# (run guide/cls.in, guide/imp.in, guide/forest.in from a terminal)
+source("R/04_models.R")         # fit every model once on the full data
+source("R/05_split_sample.R")   # 50-replicate split-sample evaluation
+source("R/06_make_report.R")    # build the figures used in this report
+```
+
+The exact session info at compile time is below.
+
+```{r sessioninfo}
+sessionInfo()
+```

@@ -1,0 +1,114 @@
+             GGG   U   U  I  DDDD   EEEE
+            G   G  U   U  I  D   D  E
+            G      U   U  I  D   D  E
+            G  GG  U   U  I  D   D  EEE
+            G   G  U   U  I  D   D  E
+            G   G  U   U  I  D   D  E
+             GGG    UUU   I  DDDD   EEEE
+   
+ GUIDE Classification and Regression Trees and Forests
+ Version 46.1 (Build date: January 23, 2026)       
+ Compiled with NAG Fortran 7.2 on macOS Sequoia 15.6.1 for Apple ARM processors  
+ Copyright (c) 1997-2023 Wei-Yin Loh. All rights reserved.
+ This software is based upon work partially supported by the U.S. Army Research Office,
+ National Science Foundation, National Institutes of Health,
+ Bureau of Labor Statistics, USDA Economic Research Service, and Eli Lilly.
+  
+ This job was started on 04/26/26 at 20:11
+  
+ Random forest of classification trees
+ No pruning
+ DSC file: nhanes.dsc
+ Training sample file: nhanes.txt
+ Missing value code: NA
+ Records in data file start on line 2
+ 17 N variables changed to S
+ D variable is Diabetes
+ Number of records in data file: 7479
+ Length of longest entry in data file: 12
+ Missing values found among categorical variables
+ Separate categories will be created for missing categorical variables
+ Missing values found among non-categorical variables
+ Number of classes: 2
+ Training sample class proportions of D variable Diabetes:
+ Class  #Cases     Proportion
+ No       6736     0.90065517
+ Yes       743     0.09934483
+  
+ Summary information for training sample of size 7479
+ d=dependent, b=split and fit cat variable using indicator variables,
+ c=split-only categorical, i=fit-only categorical (via indicators),
+ s=split-only numerical, n=split and fit numerical, f=fit-only numerical,
+ m=missing-value flag variable, p=periodic variable, w=weight
+                                                       #Codes/           
+                                                       Levels/           
+  Column  Name                 Minimum      Maximum    Periods   #Missing
+       1  Gender          c                                  2
+       2  Age             s    18.00        80.00    
+       3  Race1           c                                  5
+       4  Education       c                                  5      260
+       5  MaritalStatus   c                                  6      250
+       6  HHIncomeMid     s    2500.       0.1000E+06               641
+       7  Poverty         s    0.000        5.000                   569
+       8  HomeRooms       s    1.000        13.00                    56
+       9  HomeOwn         c                                  3       50
+      10  Work            c                                  3        1
+      11  Weight          s    37.00        230.7                    61
+      12  Height          s    134.5        200.4                    57
+      13  BMI             s    15.02        81.25                    67
+      14  Pulse           s    40.00        136.0                   265
+      15  BPSysAve        s    78.00        226.0                   276
+      16  BPDiaAve        s    0.000        116.0                   276
+      17  DirectChol      s   0.3900        4.030                   405
+      18  TotChol         s    1.530        13.65                   405
+      19  UrineVol1       s    0.000        510.0                    97
+      20  PhysActive      c                                  2
+      21  PhysActiveDays  s    1.000        7.000                  3790
+      22  AlcoholDay      s    1.000        82.00                  2567
+      23  AlcoholYear     s    0.000        364.0                  1559
+      24  SmokeNow        c                                  2     4270
+      25  Smoke100        c                                  2      246
+      26  SleepHrsNight   s    2.000        12.00                    17
+      27  SleepTrouble    c                                  2
+      28  Depressed       c                                  3      808
+      29  Diabetes        d                                  2
+  
+ Numbers of N, F, S, and P below exclude constant variables
+      Total  #cases w/   #missing
+     #cases    miss. D  ord. vals   #X-var   #N-var   #F-var   #S-var
+       7479          0       5236        0        0        0       17
+     #P-var   #M-var   #B-var   #C-var   #I-var
+          0        0        0       11        0
+ Number of cases used for training: 7479
+ Number of cases excluded due to 0 W or missing D variable: 0
+  
+ Number of trees in ensemble: 500
+ Number of variables used for splitting: 6
+ Simple node models
+ Estimated priors
+ Unit misclassification costs
+ Univariate split highest priority
+ No interaction splits
+ Max number of non-categorical splits: 100
+ Maximum number of split levels: 15
+ Minimum node sample size: 7
+ Mean number of terminal nodes:    116.7    
+ 
+ Classification matrix for training sample:
+ Predicted       True class
+ class             No       Yes
+ No              6736       571
+ Yes                0       172
+ Total           6736       743
+ 
+ Number of cases used for tree construction: 7479
+ Number misclassified: 571
+ Resubstitution estimate of mean misclassification cost: .0763
+ 
+ Number of OOB cases: 7479
+ Number OOB misclassified: 667
+ OOB estimate of mean misclassification cost: .0892
+ Mean number of trees per OOB observation: 184.02
+ 
+ Predicted class probabilities are stored in forest.fit
+ Elapsed time in seconds: 202.56

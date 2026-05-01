@@ -1,0 +1,1324 @@
+             GGG   U   U  I  DDDD   EEEE
+            G   G  U   U  I  D   D  E
+            G      U   U  I  D   D  E
+            G  GG  U   U  I  D   D  EEE
+            G   G  U   U  I  D   D  E
+            G   G  U   U  I  D   D  E
+             GGG    UUU   I  DDDD   EEEE
+   
+ GUIDE Classification and Regression Trees and Forests
+ Version 46.1 (Build date: January 23, 2026)       
+ Compiled with NAG Fortran 7.2 on macOS Sequoia 15.6.1 for Apple ARM processors  
+ Copyright (c) 1997-2023 Wei-Yin Loh. All rights reserved.
+ This software is based upon work partially supported by the U.S. Army Research Office,
+ National Science Foundation, National Institutes of Health,
+ Bureau of Labor Statistics, USDA Economic Research Service, and Eli Lilly.
+  
+ This job was started on 04/26/26 at 20:06
+  
+ Classification tree
+ Pruning by cross-validation
+ DSC file: nhanes.dsc
+ Training sample file: nhanes.txt
+ Missing value code: NA
+ Records in data file start on line 2
+ 17 N variables changed to S
+ D variable is Diabetes
+ Number of records in data file: 7479
+ Length of longest entry in data file: 12
+ Missing values found among categorical variables
+ Separate categories will be created for missing categorical variables
+ Missing values found among non-categorical variables
+ Number of classes: 2
+ Training sample class proportions of D variable Diabetes:
+ Class  #Cases     Proportion
+ No       6736     0.90065517
+ Yes       743     0.09934483
+  
+ Summary information for training sample of size 7479
+ d=dependent, b=split and fit cat variable using indicator variables,
+ c=split-only categorical, i=fit-only categorical (via indicators),
+ s=split-only numerical, n=split and fit numerical, f=fit-only numerical,
+ m=missing-value flag variable, p=periodic variable, w=weight
+                                                       #Codes/           
+                                                       Levels/           
+  Column  Name                 Minimum      Maximum    Periods   #Missing
+       1  Gender          c                                  2
+       2  Age             s    18.00        80.00    
+       3  Race1           c                                  5
+       4  Education       c                                  5      260
+       5  MaritalStatus   c                                  6      250
+       6  HHIncomeMid     s    2500.       0.1000E+06               641
+       7  Poverty         s    0.000        5.000                   569
+       8  HomeRooms       s    1.000        13.00                    56
+       9  HomeOwn         c                                  3       50
+      10  Work            c                                  3        1
+      11  Weight          s    37.00        230.7                    61
+      12  Height          s    134.5        200.4                    57
+      13  BMI             s    15.02        81.25                    67
+      14  Pulse           s    40.00        136.0                   265
+      15  BPSysAve        s    78.00        226.0                   276
+      16  BPDiaAve        s    0.000        116.0                   276
+      17  DirectChol      s   0.3900        4.030                   405
+      18  TotChol         s    1.530        13.65                   405
+      19  UrineVol1       s    0.000        510.0                    97
+      20  PhysActive      c                                  2
+      21  PhysActiveDays  s    1.000        7.000                  3790
+      22  AlcoholDay      s    1.000        82.00                  2567
+      23  AlcoholYear     s    0.000        364.0                  1559
+      24  SmokeNow        c                                  2     4270
+      25  Smoke100        c                                  2      246
+      26  SleepHrsNight   s    2.000        12.00                    17
+      27  SleepTrouble    c                                  2
+      28  Depressed       c                                  3      808
+      29  Diabetes        d                                  2
+  
+ Numbers of N, F, S, and P below exclude constant variables
+      Total  #cases w/   #missing
+     #cases    miss. D  ord. vals   #X-var   #N-var   #F-var   #S-var
+       7479          0       5236        0        0        0       17
+     #P-var   #M-var   #B-var   #C-var   #I-var
+          0        0        0       11        0
+ Number of cases used for training: 7479
+ Number of cases excluded due to 0 W or missing D variable: 0
+  
+ Pruning by v-fold cross-validation, with v = 10
+ Selected tree is based on mean of CV estimates
+ Number of SE's for pruned tree: 0.2500
+  
+ Simple node models
+ Estimated priors
+ Unit misclassification costs
+ Univariate split highest priority
+ Interaction and linear splits 2nd and 3rd priorities
+ Split values for N and S variables based on exhaustive search
+ Max number of interaction splits: 100
+ Maximum number of split levels: 15
+ Minimum node sample size: 7
+ Ranks of variables and their 1-df chi-squared values at root node
+      1  0.5463E+03   Age
+      2  0.1832E+03   BMI
+      3  0.1664E+03   Work
+      4  0.1642E+03   BPSysAve
+      5  0.1190E+03   MaritalStatus
+      6  0.9913E+02   Education
+      7  0.9811E+02   Weight
+      8  0.9507E+02   AlcoholYear
+      9  0.8810E+02   PhysActive
+     10  0.6927E+02   DirectChol
+     11  0.6737E+02   SmokeNow
+     12  0.5600E+02   HHIncomeMid
+     13  0.5353E+02   TotChol
+     14  0.4738E+02   SleepTrouble
+     15  0.3774E+02   AlcoholDay
+     16  0.3564E+02   Smoke100
+     17  0.2955E+02   Depressed
+     18  0.2497E+02   Race1
+     19  0.2339E+02   Pulse
+     20  0.1735E+02   SleepHrsNight
+     21  0.1646E+02   BPDiaAve
+     22  0.1517E+02   Poverty
+     23  0.1431E+02   PhysActiveDays
+     24  0.8547E+01   UrineVol1
+     25  0.6438E+01   Gender
+     26  0.1945E+01   Height
+     27  0.1816E+01   HomeOwn
+     28  0.1424E+01   HomeRooms
+
+ Size and CV mean cost and SE of subtrees:
+  Tree   #Tnodes  Mean Cost   SE(Mean)   BSE(Mean)  Median Cost  BSE(Median)
+    1      229   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+    2      228   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+    3      226   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+    4      225   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+    5      224   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+    6      222   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+    7      221   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+    8      220   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+    9      217   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   10      215   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   11      214   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   12      213   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   13      212   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   14      211   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   15      210   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   16      209   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   17      208   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   18      206   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   19      205   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   20      204   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   21      203   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   22      202   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   23      201   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   24      200   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   25      199   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   26      198   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   27      197   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   28      196   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   29      193   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   30      192   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   31      190   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   32      189   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   33      188   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   34      187   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   35      185   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   36      184   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   37      183   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   38      182   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   39      181   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   40      180   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   41      179   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   42      178   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   43      177   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   44      176   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   45      175   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   46      174   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   47      173   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   48      172   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   49      171   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   50      170   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   51      169   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   52      168   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   53      167   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   54      166   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   55      165   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   56      163   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   57      162   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   58      161   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   59      159   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   60      158   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   61      157   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   62      156   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   63      154   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   64      152   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   65      151   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   66      150   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   67      149   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   68      147   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   69      146   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   70      145   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   71      144   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   72      143   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   73      142   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   74      141   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   75      138   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   76      137   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   77      136   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   78      135   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   79      134   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   80      133   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   81      132   9.426E-02   3.379E-03   2.750E-03   9.826E-02   3.763E-03
+   82      125   9.400E-02   3.374E-03   2.822E-03   9.826E-02   4.128E-03
+   83      119   9.400E-02   3.374E-03   2.822E-03   9.826E-02   4.128E-03
+   84      116   9.279E-02   3.355E-03   2.696E-03   9.358E-02   3.762E-03
+   85      113   9.279E-02   3.355E-03   2.696E-03   9.358E-02   3.762E-03
+   86      110   9.253E-02   3.351E-03   2.459E-03   9.425E-02   3.721E-03
+   87      108   9.253E-02   3.351E-03   2.459E-03   9.425E-02   3.721E-03
+   88      104   9.119E-02   3.329E-03   2.361E-03   9.225E-02   3.210E-03
+   89       98   9.092E-02   3.324E-03   2.388E-03   9.225E-02   3.547E-03
+   90       88   9.012E-02   3.311E-03   2.287E-03   9.091E-02   3.193E-03
+   91       87   9.012E-02   3.311E-03   2.287E-03   9.091E-02   3.193E-03
+   92       86   9.012E-02   3.311E-03   2.287E-03   9.091E-02   3.193E-03
+   93       85   8.878E-02   3.289E-03   1.894E-03   8.957E-02   2.703E-03
+   94       83   8.905E-02   3.293E-03   2.129E-03   8.957E-02   3.121E-03
+   95       79   8.851E-02   3.284E-03   2.014E-03   8.824E-02   2.508E-03
+   96       74   8.825E-02   3.280E-03   2.104E-03   8.824E-02   2.869E-03
+   97       73   8.811E-02   3.278E-03   2.108E-03   8.824E-02   2.956E-03
+   98*      70   8.798E-02   3.275E-03   2.291E-03   8.824E-02   3.779E-03
+   99       68   8.838E-02   3.282E-03   2.141E-03   8.824E-02   3.701E-03
+  100--     65   8.851E-02   3.284E-03   2.117E-03   8.824E-02   3.504E-03
+  101       58   8.878E-02   3.289E-03   2.040E-03   8.824E-02   3.244E-03
+  102       54   8.878E-02   3.289E-03   1.870E-03   8.824E-02   2.725E-03
+  103**     50   8.878E-02   3.289E-03   1.870E-03   8.824E-02   2.725E-03
+  104       48   8.958E-02   3.302E-03   1.753E-03   8.890E-02   2.275E-03
+  105       42   9.025E-02   3.313E-03   1.599E-03   8.957E-02   2.078E-03
+  106       38   9.052E-02   3.318E-03   1.385E-03   8.957E-02   2.036E-03
+  107++     26   9.012E-02   3.311E-03   1.416E-03   8.890E-02   1.949E-03
+  108       19   9.293E-02   3.357E-03   1.752E-03   9.164E-02   2.336E-03
+  109       15   9.253E-02   3.351E-03   1.746E-03   9.158E-02   2.483E-03
+  110       11   9.426E-02   3.379E-03   1.544E-03   9.492E-02   2.110E-03
+  111       10   9.507E-02   3.392E-03   1.270E-03   9.492E-02   1.962E-03
+  112        6   9.507E-02   3.392E-03   1.270E-03   9.492E-02   1.962E-03
+  113        5   9.493E-02   3.389E-03   1.324E-03   9.492E-02   2.684E-03
+  114        1   9.934E-02   3.459E-03   1.952E-04   9.893E-02   3.164E-04
+  
+ 0-SE tree based on mean is marked with * and has 70 terminal nodes
+ 0-SE tree based on median is marked with + and has 50 terminal nodes
+ Selected-SE tree based on mean using naive SE is marked with **
+ Selected-SE tree based on mean using bootstrap SE is marked with --
+ Selected-SE tree based on median and bootstrap SE is marked with ++
+ ** tree same as + tree
+  
+ Following tree is based on mean CV with naive SE estimate (**)
+  
+ Structure of final tree. Each terminal node is marked with a T.
+  
+ Node cost is node misclassification cost divided by number of cases in node
+        Node    Total    Train    Predicted        Node    Split          Interacting
+       label    cases    cases    class            cost    variables      variable
+           1     7479     7479    No             9.934E-02 Age 
+           2     4759     4759    No             4.034E-02 BMI 
+           4T    4259     4259    No             2.747E-02 Age 
+           5      500      500    No             1.500E-01 Age 
+          10T     442      442    No             1.041E-01 SmokeNow 
+          11       58       58    No             5.000E-01 Depressed 
+          22T      10       10    No             0.000E+00 - 
+          23       48       48    Yes            3.958E-01 Weight +AlcoholDay
+          46T      14       14    No             1.429E-01 - 
+          47T      34       34    Yes            2.059E-01 MaritalStatus 
+           3     2720     2720    No             2.026E-01 TotChol 
+           6      681      681    No             3.700E-01 BMI 
+          12      438      438    No             2.740E-01 Race1 
+          24      309      309    No             2.168E-01 BPDiaAve 
+          48      122      122    No             3.443E-01 HomeRooms 
+          96      110      110    No             2.909E-01 HomeRooms 
+         192       40       40    Yes            4.750E-01 HomeRooms +Pulse
+         384       28       28    No             3.214E-01 BMI +BPSysAve
+         768T      21       21    No             9.524E-02 - 
+         769T       7        7    Yes            0.000E+00 - 
+         385T      12       12    Yes            0.000E+00 - 
+         193T      70       70    No             1.571E-01 HHIncomeMid :AlcoholYear
+          97T      12       12    Yes            1.667E-01 - 
+          49T     187      187    No             1.337E-01 Race1 :Height
+          25      129      129    No             4.109E-01 Depressed 
+          50       88       88    No             3.295E-01 PhysActive 
+         100       34       34    No             4.706E-01 Weight 
+         200T      22       22    No             3.182E-01 - 
+         201T      12       12    Yes            2.500E-01 - 
+         101       54       54    No             2.407E-01 SleepHrsNight :BMI
+         202T      31       31    No             1.290E-01 PhysActiveDays 
+         203       23       23    No             3.913E-01 BMI +TotChol
+         406T      15       15    No             6.667E-02 - 
+         407T       8        8    Yes            0.000E+00 - 
+          51T      41       41    Yes            4.146E-01 TotChol 
+          13      243      243    Yes            4.568E-01 Age 
+          26       58       58    No             2.759E-01 SleepHrsNight 
+          52T      37       37    No             5.405E-02 Work :BMI
+          53       21       21    Yes            3.333E-01 SmokeNow 
+         106T       7        7    No             0.000E+00 - 
+         107T      14       14    Yes            0.000E+00 - 
+          27      185      185    Yes            3.730E-01 SleepTrouble 
+          54       67       67    Yes            2.239E-01 BPDiaAve 
+         108T      10       10    No             1.000E-01 - 
+         109T      57       57    Yes            1.053E-01 Depressed 
+          55      118      118    Yes            4.576E-01 MaritalStatus 
+         110T      29       29    Yes            1.379E-01 BPSysAve 
+         111       89       89    No             4.382E-01 Depressed 
+         222T       9        9    Yes            0.000E+00 - 
+         223       80       80    No             3.750E-01 Education 
+         446T      25       25    No             8.000E-02 Gender 
+         447       55       55    Yes            4.909E-01 HHIncomeMid :Pulse
+         894       30       30    No             3.667E-01 Pulse 
+        1788T      14       14    Yes            2.857E-01 - 
+        1789T      16       16    No             6.250E-02 - 
+         895       25       25    Yes            3.200E-01 Age +UrineVol1
+        1790T      18       18    Yes            5.556E-02 - 
+        1791T       7        7    No             0.000E+00 - 
+           7     2039     2039    No             1.466E-01 DirectChol 
+          14     1322     1322    No             1.884E-01 AlcoholYear 
+          28      302      302    No             2.848E-01 BPSysAve 
+          56T     115      115    No             1.565E-01 Race1 
+          57      187      187    No             3.636E-01 TotChol 
+         114       99       99    No             4.747E-01 MaritalStatus :BPDiaAve
+         228T      18       18    Yes            2.778E-01 DirectChol 
+         229       81       81    No             4.198E-01 SleepTrouble :HHIncomeMid
+         458       20       20    No             4.000E-01 HHIncomeMid 
+         916T       9        9    Yes            1.111E-01 - 
+         917T      11       11    No             0.000E+00 - 
+         459       61       61    No             4.262E-01 BPSysAve 
+         918       42       42    Yes            3.810E-01 Poverty +Pulse
+        1836       26       26    No             3.846E-01 Weight 
+        3672T      13       13    Yes            3.077E-01 - 
+        3673T      13       13    No             7.692E-02 - 
+        1837T      16       16    Yes            0.000E+00 - 
+         919T      19       19    No             0.000E+00 - 
+         115       88       88    No             2.386E-01 TotChol 
+         230T      67       67    No             1.343E-01 BPDiaAve :BMI
+         231       21       21    Yes            4.286E-01 HomeRooms 
+         462T       8        8    Yes            0.000E+00 - 
+         463T      13       13    No             3.077E-01 - 
+          29     1020     1020    No             1.598E-01 Pulse 
+          58T     726      726    No             1.295E-01 TotChol 
+          59      294      294    No             2.347E-01 SleepHrsNight 
+         118T      12       12    Yes            4.167E-01 - 
+         119      282      282    No             2.199E-01 AlcoholDay 
+         238      257      257    No             1.829E-01 HHIncomeMid 
+         476       91       91    No             3.187E-01 BMI +TotChol
+         952       77       77    No             2.338E-01 Education 
+        1904T      35       35    No             5.714E-02 SleepHrsNight :Poverty
+        1905       42       42    No             3.810E-01 Age +Pulse
+        3810T      28       28    No             2.143E-01 Work :AlcoholDay
+        3811T      14       14    Yes            2.857E-01 - 
+         953T      14       14    Yes            2.143E-01 - 
+         477T     166      166    No             1.084E-01 MaritalStatus 
+         239       25       25    Yes            4.000E-01 BPSysAve 
+         478T      13       13    Yes            7.692E-02 - 
+         479T      12       12    No             2.500E-01 - 
+          15T     717      717    No             6.974E-02 Race1 
+ Warning: tree very large, omitting node numbers in LaTeX file
+  
+ Number of terminal nodes of final tree: 50
+ Total number of nodes of final tree: 99
+ Second best split variable (based on curvature test) at root node is BMI
+  
+ Classification tree:
+ For categorical variable splits, values not in training data go to the right
+  
+ Node 1: Age <= 52.500000
+   Node 2: BMI <= 36.905000 or NA
+     Node 4: No
+   Node 2: BMI > 36.905000
+     Node 5: Age <= 48.500000
+       Node 10: No
+     Node 5: Age > 48.500000 or NA
+       Node 11: Depressed = "Several"
+         Node 22: No
+       Node 11: Depressed /= "Several"
+         Node 23: 2.7160056 * AlcoholDay + Weight <= 155.57004
+           Node 46: No
+         Node 23: 2.7160056 * AlcoholDay + Weight > 155.57004 or NA
+           Node 47: Yes
+ Node 1: Age > 52.500000 or NA
+   Node 3: TotChol <= 4.2300000 or NA
+     Node 6: BMI <= 31.670000
+       Node 12: Race1 = "Hispanic", "White"
+         Node 24: BPDiaAve <= 64.500000
+           Node 48: HomeRooms <= 9.5000000 or NA
+             Node 96: HomeRooms <= 5.5000000
+               Node 192: 0.17666850E-01 * Pulse + HomeRooms <= 6.2190127
+                 Node 384: 0.15020673 * BPSysAve + BMI <= 48.342081
+                   Node 768: No
+                 Node 384: 0.15020673 * BPSysAve + BMI > 48.342081 or NA
+                   Node 769: Yes
+               Node 192: 0.17666850E-01 * Pulse + HomeRooms > 6.2190127 or NA
+                 Node 385: Yes
+             Node 96: HomeRooms > 5.5000000 or NA
+               Node 193: No
+           Node 48: HomeRooms > 9.5000000
+             Node 97: Yes
+         Node 24: BPDiaAve > 64.500000 or NA
+           Node 49: No
+       Node 12: Race1 /= "Hispanic", "White"
+         Node 25: Depressed = "None"
+           Node 50: PhysActive = "Yes"
+             Node 100: Weight <= 73.400000
+               Node 200: No
+             Node 100: Weight > 73.400000 or NA
+               Node 201: Yes
+           Node 50: PhysActive /= "Yes"
+             Node 101: SleepHrsNight <= 6.5000000
+               Node 202: No
+             Node 101: SleepHrsNight > 6.5000000 or NA
+               Node 203: -0.37306008 * TotChol + BMI <= 24.093796 or NA
+                 Node 406: No
+               Node 203: -0.37306008 * TotChol + BMI > 24.093796
+                 Node 407: Yes
+         Node 25: Depressed /= "None"
+           Node 51: Yes
+     Node 6: BMI > 31.670000 or NA
+       Node 13: Age <= 57.500000
+         Node 26: SleepHrsNight <= 7.5000000
+           Node 52: No
+         Node 26: SleepHrsNight > 7.5000000 or NA
+           Node 53: SmokeNow = "No"
+             Node 106: No
+           Node 53: SmokeNow /= "No"
+             Node 107: Yes
+       Node 13: Age > 57.500000 or NA
+         Node 27: SleepTrouble = "Yes"
+           Node 54: BPDiaAve <= 49.500000
+             Node 108: No
+           Node 54: BPDiaAve > 49.500000 or NA
+             Node 109: Yes
+         Node 27: SleepTrouble /= "Yes"
+           Node 55: MaritalStatus = "Divorced", "LivePartner", "Separated"
+             Node 110: Yes
+           Node 55: MaritalStatus /= "Divorced", "LivePartner", "Separated"
+             Node 111: Depressed = "Several"
+               Node 222: Yes
+             Node 111: Depressed /= "Several"
+               Node 223: Education = "9_11th_Grade", "High_School"
+                 Node 446: No
+               Node 223: Education /= "9_11th_Grade", "High_School"
+                 Node 447: HHIncomeMid <= 35000.000
+                   Node 894: Pulse <= 69.000000
+                     Node 1788: Yes
+                   Node 894: Pulse > 69.000000 or NA
+                     Node 1789: No
+                 Node 447: HHIncomeMid > 35000.000 or NA
+                   Node 895: 0.85792760E-01 * UrineVol1 + Age <= 82.631436
+                     Node 1790: Yes
+                   Node 895: 0.85792760E-01 * UrineVol1 + Age > 82.631436 or NA
+                     Node 1791: No
+   Node 3: TotChol > 4.2300000
+     Node 7: DirectChol <= 1.5900000
+       Node 14: AlcoholYear <= 1.5000000
+         Node 28: BPSysAve <= 125.50000
+           Node 56: No
+         Node 28: BPSysAve > 125.50000 or NA
+           Node 57: TotChol <= 5.3900000
+             Node 114: MaritalStatus = "Divorced", "LivePartner", "Separated"
+               Node 228: Yes
+             Node 114: MaritalStatus /= "Divorced", "LivePartner", "Separated"
+               Node 229: SleepTrouble = "Yes"
+                 Node 458: HHIncomeMid <= 50000.000
+                   Node 916: Yes
+                 Node 458: HHIncomeMid > 50000.000 or NA
+                   Node 917: No
+               Node 229: SleepTrouble /= "Yes"
+                 Node 459: BPSysAve <= 147.50000
+                   Node 918: 0.27400944E-01 * Pulse + Poverty <= 5.7884623
+                     Node 1836: Weight <= 80.200000
+                       Node 3672: Yes
+                     Node 1836: Weight > 80.200000 or NA
+                       Node 3673: No
+                   Node 918: 0.27400944E-01 * Pulse + Poverty > 5.7884623 or NA
+                     Node 1837: Yes
+                 Node 459: BPSysAve > 147.50000 or NA
+                   Node 919: No
+           Node 57: TotChol > 5.3900000 or NA
+             Node 115: TotChol <= 6.7250000
+               Node 230: No
+             Node 115: TotChol > 6.7250000 or NA
+               Node 231: HomeRooms <= 4.5000000
+                 Node 462: Yes
+               Node 231: HomeRooms > 4.5000000 or NA
+                 Node 463: No
+       Node 14: AlcoholYear > 1.5000000 or NA
+         Node 29: Pulse <= 77.000000 or NA
+           Node 58: No
+         Node 29: Pulse > 77.000000
+           Node 59: SleepHrsNight <= 4.5000000
+             Node 118: Yes
+           Node 59: SleepHrsNight > 4.5000000 or NA
+             Node 119: AlcoholDay <= 4.5000000 or NA
+               Node 238: HHIncomeMid <= 35000.000
+                 Node 476: 5.8007224 * TotChol + BMI <= 70.199512 or NA
+                   Node 952: Education = "9_11th_Grade", "High_School"
+                     Node 1904: No
+                   Node 952: Education /= "9_11th_Grade", "High_School"
+                     Node 1905: -0.59279317 * Pulse + Age <= 21.519787
+                       Node 3810: No
+                     Node 1905: -0.59279317 * Pulse + Age > 21.519787 or NA
+                       Node 3811: Yes
+                 Node 476: 5.8007224 * TotChol + BMI > 70.199512
+                   Node 953: Yes
+               Node 238: HHIncomeMid > 35000.000 or NA
+                 Node 477: No
+             Node 119: AlcoholDay > 4.5000000
+               Node 239: BPSysAve <= 125.00000
+                 Node 478: Yes
+               Node 239: BPSysAve > 125.00000 or NA
+                 Node 479: No
+     Node 7: DirectChol > 1.5900000 or NA
+       Node 15: No
+ 
+ ***************************************************************
+ Predictor means below are means of cases with no missing values.
+  
+Node 1: Intermediate node
+ A case goes into Node 2 if Age <= 52.500000
+ Age mean = 46.224763
+ Class      Number   Posterior
+ No           6736  0.9007E+00
+ Yes           743  0.9934E-01
+ Number of training cases misclassified = 743
+ Predicted class is No
+ ----------------------------
+Node 2: Intermediate node
+ A case goes into Node 4 if BMI <= 36.905000 or NA
+ BMI mean = 28.421462
+ Class      Number   Posterior
+ No           4567  0.9597E+00
+ Yes           192  0.4034E-01
+ Number of training cases misclassified = 192
+ Predicted class is No
+ ----------------------------
+Node 4: Terminal node
+ Class      Number   Posterior
+ No           4142  0.9725E+00
+ Yes           117  0.2747E-01
+ Number of training cases misclassified = 117
+ Predicted class is No
+ ----------------------------
+Node 5: Intermediate node
+ A case goes into Node 10 if Age <= 48.500000
+ Age mean = 35.932000
+ Class      Number   Posterior
+ No            425  0.8500E+00
+ Yes            75  0.1500E+00
+ Number of training cases misclassified = 75
+ Predicted class is No
+ ----------------------------
+Node 10: Terminal node
+ Class      Number   Posterior
+ No            396  0.8959E+00
+ Yes            46  0.1041E+00
+ Number of training cases misclassified = 46
+ Predicted class is No
+ ----------------------------
+Node 11: Intermediate node
+ A case goes into Node 22 if Depressed = "Several"
+ Depressed mode = "None"
+ Class      Number   Posterior
+ No             29  0.5000E+00
+ Yes            29  0.5000E+00
+ Number of training cases misclassified = 29
+ Predicted class is No
+ ----------------------------
+Node 22: Terminal node
+ Class      Number   Posterior
+ No             10  0.1000E+01
+ Yes             0  0.1328E-04
+ Number of training cases misclassified = 0
+ Predicted class is No
+ ----------------------------
+Node 23: Intermediate node
+ A case goes into Node 46 if 2.7160056 * AlcoholDay + Weight <= 155.57004
+ Linear combination mean = 133.03882
+ Class      Number   Posterior
+ No             19  0.3958E+00
+ Yes            29  0.6042E+00
+ Number of training cases misclassified = 19
+ Predicted class is Yes
+ ----------------------------
+Node 46: Terminal node
+ Class      Number   Posterior
+ No             12  0.8571E+00
+ Yes             2  0.1429E+00
+ Number of training cases misclassified = 2
+ Predicted class is No
+ ----------------------------
+Node 47: Terminal node
+ Class      Number   Posterior
+ No              7  0.2059E+00
+ Yes            27  0.7941E+00
+ Number of training cases misclassified = 7
+ Predicted class is Yes
+ ----------------------------
+Node 3: Intermediate node
+ A case goes into Node 6 if TotChol <= 4.2300000 or NA
+ TotChol mean = 5.1884705
+ Class      Number   Posterior
+ No           2169  0.7974E+00
+ Yes           551  0.2026E+00
+ Number of training cases misclassified = 551
+ Predicted class is No
+ ----------------------------
+Node 6: Intermediate node
+ A case goes into Node 12 if BMI <= 31.670000
+ BMI mean = 30.245173
+ Class      Number   Posterior
+ No            429  0.6300E+00
+ Yes           252  0.3700E+00
+ Number of training cases misclassified = 252
+ Predicted class is No
+ ----------------------------
+Node 12: Intermediate node
+ A case goes into Node 24 if Race1 = "Hispanic", "White"
+ Race1 mode = "White"
+ Class      Number   Posterior
+ No            318  0.7260E+00
+ Yes           120  0.2740E+00
+ Number of training cases misclassified = 120
+ Predicted class is No
+ ----------------------------
+Node 24: Intermediate node
+ A case goes into Node 48 if BPDiaAve <= 64.500000
+ BPDiaAve mean = 66.608108
+ Class      Number   Posterior
+ No            242  0.7832E+00
+ Yes            67  0.2168E+00
+ Number of training cases misclassified = 67
+ Predicted class is No
+ ----------------------------
+Node 48: Intermediate node
+ A case goes into Node 96 if HomeRooms <= 9.5000000 or NA
+ HomeRooms mean = 6.5641026
+ Class      Number   Posterior
+ No             80  0.6557E+00
+ Yes            42  0.3443E+00
+ Number of training cases misclassified = 42
+ Predicted class is No
+ ----------------------------
+Node 96: Intermediate node
+ A case goes into Node 192 if HomeRooms <= 5.5000000
+ HomeRooms mean = 6.1333333
+ Class      Number   Posterior
+ No             78  0.7091E+00
+ Yes            32  0.2909E+00
+ Number of training cases misclassified = 32
+ Predicted class is No
+ ----------------------------
+Node 192: Intermediate node
+ A case goes into Node 384 if 0.17666850E-01 * Pulse + HomeRooms <= 6.2190127
+ Linear combination mean = 5.6796128
+ Class      Number   Posterior
+ No             19  0.4750E+00
+ Yes            21  0.5250E+00
+ Number of training cases misclassified = 19
+ Predicted class is Yes
+ ----------------------------
+Node 384: Intermediate node
+ A case goes into Node 768 if 0.15020673 * BPSysAve + BMI <= 48.342081
+ Linear combination mean = 44.343913
+ Class      Number   Posterior
+ No             19  0.6786E+00
+ Yes             9  0.3214E+00
+ Number of training cases misclassified = 9
+ Predicted class is No
+ ----------------------------
+Node 768: Terminal node
+ Class      Number   Posterior
+ No             19  0.9048E+00
+ Yes             2  0.9524E-01
+ Number of training cases misclassified = 2
+ Predicted class is No
+ ----------------------------
+Node 769: Terminal node
+ Class      Number   Posterior
+ No              0  0.1204E-03
+ Yes             7  0.9999E+00
+ Number of training cases misclassified = 0
+ Predicted class is Yes
+ ----------------------------
+Node 385: Terminal node
+ Class      Number   Posterior
+ No              0  0.1204E-03
+ Yes            12  0.9999E+00
+ Number of training cases misclassified = 0
+ Predicted class is Yes
+ ----------------------------
+Node 193: Terminal node
+ Class      Number   Posterior
+ No             59  0.8429E+00
+ Yes            11  0.1571E+00
+ Number of training cases misclassified = 11
+ Predicted class is No
+ ----------------------------
+Node 97: Terminal node
+ Class      Number   Posterior
+ No              2  0.1667E+00
+ Yes            10  0.8333E+00
+ Number of training cases misclassified = 2
+ Predicted class is Yes
+ ----------------------------
+Node 49: Terminal node
+ Class      Number   Posterior
+ No            162  0.8663E+00
+ Yes            25  0.1337E+00
+ Number of training cases misclassified = 25
+ Predicted class is No
+ ----------------------------
+Node 25: Intermediate node
+ A case goes into Node 50 if Depressed = "None"
+ Depressed mode = "None"
+ Class      Number   Posterior
+ No             76  0.5891E+00
+ Yes            53  0.4109E+00
+ Number of training cases misclassified = 53
+ Predicted class is No
+ ----------------------------
+Node 50: Intermediate node
+ A case goes into Node 100 if PhysActive = "Yes"
+ PhysActive mode = "No"
+ Class      Number   Posterior
+ No             59  0.6705E+00
+ Yes            29  0.3295E+00
+ Number of training cases misclassified = 29
+ Predicted class is No
+ ----------------------------
+Node 100: Intermediate node
+ A case goes into Node 200 if Weight <= 73.400000
+ Weight mean = 73.661765
+ Class      Number   Posterior
+ No             18  0.5294E+00
+ Yes            16  0.4706E+00
+ Number of training cases misclassified = 16
+ Predicted class is No
+ ----------------------------
+Node 200: Terminal node
+ Class      Number   Posterior
+ No             15  0.6818E+00
+ Yes             7  0.3182E+00
+ Number of training cases misclassified = 7
+ Predicted class is No
+ ----------------------------
+Node 201: Terminal node
+ Class      Number   Posterior
+ No              3  0.2500E+00
+ Yes             9  0.7500E+00
+ Number of training cases misclassified = 3
+ Predicted class is Yes
+ ----------------------------
+Node 101: Intermediate node
+ A case goes into Node 202 if SleepHrsNight <= 6.5000000
+ SleepHrsNight mean = 6.2592593
+ Class      Number   Posterior
+ No             41  0.7593E+00
+ Yes            13  0.2407E+00
+ Number of training cases misclassified = 13
+ Predicted class is No
+ ----------------------------
+Node 202: Terminal node
+ Class      Number   Posterior
+ No             27  0.8710E+00
+ Yes             4  0.1290E+00
+ Number of training cases misclassified = 4
+ Predicted class is No
+ ----------------------------
+Node 203: Intermediate node
+ A case goes into Node 406 if -0.37306008 * TotChol + BMI <= 24.093796
+ Linear combination mean = 25.692942
+ Class      Number   Posterior
+ No             14  0.6087E+00
+ Yes             9  0.3913E+00
+ Number of training cases misclassified = 9
+ Predicted class is No
+ ----------------------------
+Node 406: Terminal node
+ Class      Number   Posterior
+ No             14  0.9333E+00
+ Yes             1  0.6667E-01
+ Number of training cases misclassified = 1
+ Predicted class is No
+ ----------------------------
+Node 407: Terminal node
+ Class      Number   Posterior
+ No              0  0.1204E-03
+ Yes             8  0.9999E+00
+ Number of training cases misclassified = 0
+ Predicted class is Yes
+ ----------------------------
+Node 51: Terminal node
+ Class      Number   Posterior
+ No             17  0.4146E+00
+ Yes            24  0.5854E+00
+ Number of training cases misclassified = 17
+ Predicted class is Yes
+ ----------------------------
+Node 13: Intermediate node
+ A case goes into Node 26 if Age <= 57.500000
+ Age mean = 65.609053
+ Class      Number   Posterior
+ No            111  0.4568E+00
+ Yes           132  0.5432E+00
+ Number of training cases misclassified = 111
+ Predicted class is Yes
+ ----------------------------
+Node 26: Intermediate node
+ A case goes into Node 52 if SleepHrsNight <= 7.5000000
+ SleepHrsNight mean = 6.9655172
+ Class      Number   Posterior
+ No             42  0.7241E+00
+ Yes            16  0.2759E+00
+ Number of training cases misclassified = 16
+ Predicted class is No
+ ----------------------------
+Node 52: Terminal node
+ Class      Number   Posterior
+ No             35  0.9459E+00
+ Yes             2  0.5405E-01
+ Number of training cases misclassified = 2
+ Predicted class is No
+ ----------------------------
+Node 53: Intermediate node
+ A case goes into Node 106 if SmokeNow = "No"
+ SmokeNow mode = "NA"
+ Class      Number   Posterior
+ No              7  0.3333E+00
+ Yes            14  0.6667E+00
+ Number of training cases misclassified = 7
+ Predicted class is Yes
+ ----------------------------
+Node 106: Terminal node
+ Class      Number   Posterior
+ No              7  0.1000E+01
+ Yes             0  0.1328E-04
+ Number of training cases misclassified = 0
+ Predicted class is No
+ ----------------------------
+Node 107: Terminal node
+ Class      Number   Posterior
+ No              0  0.1204E-03
+ Yes            14  0.9999E+00
+ Number of training cases misclassified = 0
+ Predicted class is Yes
+ ----------------------------
+Node 27: Intermediate node
+ A case goes into Node 54 if SleepTrouble = "Yes"
+ SleepTrouble mode = "No"
+ Class      Number   Posterior
+ No             69  0.3730E+00
+ Yes           116  0.6270E+00
+ Number of training cases misclassified = 69
+ Predicted class is Yes
+ ----------------------------
+Node 54: Intermediate node
+ A case goes into Node 108 if BPDiaAve <= 49.500000
+ BPDiaAve mean = 59.880597
+ Class      Number   Posterior
+ No             15  0.2239E+00
+ Yes            52  0.7761E+00
+ Number of training cases misclassified = 15
+ Predicted class is Yes
+ ----------------------------
+Node 108: Terminal node
+ Class      Number   Posterior
+ No              9  0.9000E+00
+ Yes             1  0.1000E+00
+ Number of training cases misclassified = 1
+ Predicted class is No
+ ----------------------------
+Node 109: Terminal node
+ Class      Number   Posterior
+ No              6  0.1053E+00
+ Yes            51  0.8947E+00
+ Number of training cases misclassified = 6
+ Predicted class is Yes
+ ----------------------------
+Node 55: Intermediate node
+ A case goes into Node 110 if MaritalStatus = "Divorced", "LivePartner", "Separated"
+ MaritalStatus mode = "Married"
+ Class      Number   Posterior
+ No             54  0.4576E+00
+ Yes            64  0.5424E+00
+ Number of training cases misclassified = 54
+ Predicted class is Yes
+ ----------------------------
+Node 110: Terminal node
+ Class      Number   Posterior
+ No              4  0.1379E+00
+ Yes            25  0.8621E+00
+ Number of training cases misclassified = 4
+ Predicted class is Yes
+ ----------------------------
+Node 111: Intermediate node
+ A case goes into Node 222 if Depressed = "Several"
+ Depressed mode = "None"
+ Class      Number   Posterior
+ No             50  0.5618E+00
+ Yes            39  0.4382E+00
+ Number of training cases misclassified = 39
+ Predicted class is No
+ ----------------------------
+Node 222: Terminal node
+ Class      Number   Posterior
+ No              0  0.1204E-03
+ Yes             9  0.9999E+00
+ Number of training cases misclassified = 0
+ Predicted class is Yes
+ ----------------------------
+Node 223: Intermediate node
+ A case goes into Node 446 if Education = "9_11th_Grade", "High_School"
+ Education mode = "Some_College"
+ Class      Number   Posterior
+ No             50  0.6250E+00
+ Yes            30  0.3750E+00
+ Number of training cases misclassified = 30
+ Predicted class is No
+ ----------------------------
+Node 446: Terminal node
+ Class      Number   Posterior
+ No             23  0.9200E+00
+ Yes             2  0.8000E-01
+ Number of training cases misclassified = 2
+ Predicted class is No
+ ----------------------------
+Node 447: Intermediate node
+ A case goes into Node 894 if HHIncomeMid <= 35000.000
+ HHIncomeMid mean = 44558.824
+ Class      Number   Posterior
+ No             27  0.4909E+00
+ Yes            28  0.5091E+00
+ Number of training cases misclassified = 27
+ Predicted class is Yes
+ ----------------------------
+Node 894: Intermediate node
+ A case goes into Node 1788 if Pulse <= 69.000000
+ Pulse mean = 71.724138
+ Class      Number   Posterior
+ No             19  0.6333E+00
+ Yes            11  0.3667E+00
+ Number of training cases misclassified = 11
+ Predicted class is No
+ ----------------------------
+Node 1788: Terminal node
+ Class      Number   Posterior
+ No              4  0.2857E+00
+ Yes            10  0.7143E+00
+ Number of training cases misclassified = 4
+ Predicted class is Yes
+ ----------------------------
+Node 1789: Terminal node
+ Class      Number   Posterior
+ No             15  0.9375E+00
+ Yes             1  0.6250E-01
+ Number of training cases misclassified = 1
+ Predicted class is No
+ ----------------------------
+Node 895: Intermediate node
+ A case goes into Node 1790 if 0.85792760E-01 * UrineVol1 + Age <= 82.631436
+ Linear combination mean = 77.721676
+ Class      Number   Posterior
+ No              8  0.3200E+00
+ Yes            17  0.6800E+00
+ Number of training cases misclassified = 8
+ Predicted class is Yes
+ ----------------------------
+Node 1790: Terminal node
+ Class      Number   Posterior
+ No              1  0.5556E-01
+ Yes            17  0.9444E+00
+ Number of training cases misclassified = 1
+ Predicted class is Yes
+ ----------------------------
+Node 1791: Terminal node
+ Class      Number   Posterior
+ No              7  0.1000E+01
+ Yes             0  0.1328E-04
+ Number of training cases misclassified = 0
+ Predicted class is No
+ ----------------------------
+Node 7: Intermediate node
+ A case goes into Node 14 if DirectChol <= 1.5900000
+ DirectChol mean = 1.4722168
+ Class      Number   Posterior
+ No           1740  0.8534E+00
+ Yes           299  0.1466E+00
+ Number of training cases misclassified = 299
+ Predicted class is No
+ ----------------------------
+Node 14: Intermediate node
+ A case goes into Node 28 if AlcoholYear <= 1.5000000
+ AlcoholYear mean = 66.184659
+ Class      Number   Posterior
+ No           1073  0.8116E+00
+ Yes           249  0.1884E+00
+ Number of training cases misclassified = 249
+ Predicted class is No
+ ----------------------------
+Node 28: Intermediate node
+ A case goes into Node 56 if BPSysAve <= 125.50000
+ BPSysAve mean = 131.13378
+ Class      Number   Posterior
+ No            216  0.7152E+00
+ Yes            86  0.2848E+00
+ Number of training cases misclassified = 86
+ Predicted class is No
+ ----------------------------
+Node 56: Terminal node
+ Class      Number   Posterior
+ No             97  0.8435E+00
+ Yes            18  0.1565E+00
+ Number of training cases misclassified = 18
+ Predicted class is No
+ ----------------------------
+Node 57: Intermediate node
+ A case goes into Node 114 if TotChol <= 5.3900000
+ TotChol mean = 5.5119786
+ Class      Number   Posterior
+ No            119  0.6364E+00
+ Yes            68  0.3636E+00
+ Number of training cases misclassified = 68
+ Predicted class is No
+ ----------------------------
+Node 114: Intermediate node
+ A case goes into Node 228 if MaritalStatus = "Divorced", "LivePartner", "Separated"
+ MaritalStatus mode = "Married"
+ Class      Number   Posterior
+ No             52  0.5253E+00
+ Yes            47  0.4747E+00
+ Number of training cases misclassified = 47
+ Predicted class is No
+ ----------------------------
+Node 228: Terminal node
+ Class      Number   Posterior
+ No              5  0.2778E+00
+ Yes            13  0.7222E+00
+ Number of training cases misclassified = 5
+ Predicted class is Yes
+ ----------------------------
+Node 229: Intermediate node
+ A case goes into Node 458 if SleepTrouble = "Yes"
+ SleepTrouble mode = "No"
+ Class      Number   Posterior
+ No             47  0.5802E+00
+ Yes            34  0.4198E+00
+ Number of training cases misclassified = 34
+ Predicted class is No
+ ----------------------------
+Node 458: Intermediate node
+ A case goes into Node 916 if HHIncomeMid <= 50000.000
+ HHIncomeMid mean = 50156.250
+ Class      Number   Posterior
+ No             12  0.6000E+00
+ Yes             8  0.4000E+00
+ Number of training cases misclassified = 8
+ Predicted class is No
+ ----------------------------
+Node 916: Terminal node
+ Class      Number   Posterior
+ No              1  0.1111E+00
+ Yes             8  0.8889E+00
+ Number of training cases misclassified = 1
+ Predicted class is Yes
+ ----------------------------
+Node 917: Terminal node
+ Class      Number   Posterior
+ No             11  0.1000E+01
+ Yes             0  0.1328E-04
+ Number of training cases misclassified = 0
+ Predicted class is No
+ ----------------------------
+Node 459: Intermediate node
+ A case goes into Node 918 if BPSysAve <= 147.50000
+ BPSysAve mean = 142.69492
+ Class      Number   Posterior
+ No             35  0.5738E+00
+ Yes            26  0.4262E+00
+ Number of training cases misclassified = 26
+ Predicted class is No
+ ----------------------------
+Node 918: Intermediate node
+ A case goes into Node 1836 if 0.27400944E-01 * Pulse + Poverty <= 5.7884623
+ Linear combination mean = 4.8403601
+ Class      Number   Posterior
+ No             16  0.3810E+00
+ Yes            26  0.6190E+00
+ Number of training cases misclassified = 16
+ Predicted class is Yes
+ ----------------------------
+Node 1836: Intermediate node
+ A case goes into Node 3672 if Weight <= 80.200000
+ Weight mean = 83.088000
+ Class      Number   Posterior
+ No             16  0.6154E+00
+ Yes            10  0.3846E+00
+ Number of training cases misclassified = 10
+ Predicted class is No
+ ----------------------------
+Node 3672: Terminal node
+ Class      Number   Posterior
+ No              4  0.3077E+00
+ Yes             9  0.6923E+00
+ Number of training cases misclassified = 4
+ Predicted class is Yes
+ ----------------------------
+Node 3673: Terminal node
+ Class      Number   Posterior
+ No             12  0.9231E+00
+ Yes             1  0.7692E-01
+ Number of training cases misclassified = 1
+ Predicted class is No
+ ----------------------------
+Node 1837: Terminal node
+ Class      Number   Posterior
+ No              0  0.1204E-03
+ Yes            16  0.9999E+00
+ Number of training cases misclassified = 0
+ Predicted class is Yes
+ ----------------------------
+Node 919: Terminal node
+ Class      Number   Posterior
+ No             19  0.1000E+01
+ Yes             0  0.1328E-04
+ Number of training cases misclassified = 0
+ Predicted class is No
+ ----------------------------
+Node 115: Intermediate node
+ A case goes into Node 230 if TotChol <= 6.7250000
+ TotChol mean = 6.2746591
+ Class      Number   Posterior
+ No             67  0.7614E+00
+ Yes            21  0.2386E+00
+ Number of training cases misclassified = 21
+ Predicted class is No
+ ----------------------------
+Node 230: Terminal node
+ Class      Number   Posterior
+ No             58  0.8657E+00
+ Yes             9  0.1343E+00
+ Number of training cases misclassified = 9
+ Predicted class is No
+ ----------------------------
+Node 231: Intermediate node
+ A case goes into Node 462 if HomeRooms <= 4.5000000
+ HomeRooms mean = 4.9523810
+ Class      Number   Posterior
+ No              9  0.4286E+00
+ Yes            12  0.5714E+00
+ Number of training cases misclassified = 9
+ Predicted class is Yes
+ ----------------------------
+Node 462: Terminal node
+ Class      Number   Posterior
+ No              0  0.1204E-03
+ Yes             8  0.9999E+00
+ Number of training cases misclassified = 0
+ Predicted class is Yes
+ ----------------------------
+Node 463: Terminal node
+ Class      Number   Posterior
+ No              9  0.6923E+00
+ Yes             4  0.3077E+00
+ Number of training cases misclassified = 4
+ Predicted class is No
+ ----------------------------
+Node 29: Intermediate node
+ A case goes into Node 58 if Pulse <= 77.000000 or NA
+ Pulse mean = 71.326633
+ Class      Number   Posterior
+ No            857  0.8402E+00
+ Yes           163  0.1598E+00
+ Number of training cases misclassified = 163
+ Predicted class is No
+ ----------------------------
+Node 58: Terminal node
+ Class      Number   Posterior
+ No            632  0.8705E+00
+ Yes            94  0.1295E+00
+ Number of training cases misclassified = 94
+ Predicted class is No
+ ----------------------------
+Node 59: Intermediate node
+ A case goes into Node 118 if SleepHrsNight <= 4.5000000
+ SleepHrsNight mean = 7.0204082
+ Class      Number   Posterior
+ No            225  0.7653E+00
+ Yes            69  0.2347E+00
+ Number of training cases misclassified = 69
+ Predicted class is No
+ ----------------------------
+Node 118: Terminal node
+ Class      Number   Posterior
+ No              5  0.4167E+00
+ Yes             7  0.5833E+00
+ Number of training cases misclassified = 5
+ Predicted class is Yes
+ ----------------------------
+Node 119: Intermediate node
+ A case goes into Node 238 if AlcoholDay <= 4.5000000 or NA
+ AlcoholDay mean = 2.3197970
+ Class      Number   Posterior
+ No            220  0.7801E+00
+ Yes            62  0.2199E+00
+ Number of training cases misclassified = 62
+ Predicted class is No
+ ----------------------------
+Node 238: Intermediate node
+ A case goes into Node 476 if HHIncomeMid <= 35000.000
+ HHIncomeMid mean = 53760.593
+ Class      Number   Posterior
+ No            210  0.8171E+00
+ Yes            47  0.1829E+00
+ Number of training cases misclassified = 47
+ Predicted class is No
+ ----------------------------
+Node 476: Intermediate node
+ A case goes into Node 952 if 5.8007224 * TotChol + BMI <= 70.199512
+ Linear combination mean = 61.620594
+ Class      Number   Posterior
+ No             62  0.6813E+00
+ Yes            29  0.3187E+00
+ Number of training cases misclassified = 29
+ Predicted class is No
+ ----------------------------
+Node 952: Intermediate node
+ A case goes into Node 1904 if Education = "9_11th_Grade", "High_School"
+ Education mode = "Some_College"
+ Class      Number   Posterior
+ No             59  0.7662E+00
+ Yes            18  0.2338E+00
+ Number of training cases misclassified = 18
+ Predicted class is No
+ ----------------------------
+Node 1904: Terminal node
+ Class      Number   Posterior
+ No             33  0.9429E+00
+ Yes             2  0.5714E-01
+ Number of training cases misclassified = 2
+ Predicted class is No
+ ----------------------------
+Node 1905: Intermediate node
+ A case goes into Node 3810 if -0.59279317 * Pulse + Age <= 21.519787
+ Linear combination mean = 16.032056
+ Class      Number   Posterior
+ No             26  0.6190E+00
+ Yes            16  0.3810E+00
+ Number of training cases misclassified = 16
+ Predicted class is No
+ ----------------------------
+Node 3810: Terminal node
+ Class      Number   Posterior
+ No             22  0.7857E+00
+ Yes             6  0.2143E+00
+ Number of training cases misclassified = 6
+ Predicted class is No
+ ----------------------------
+Node 3811: Terminal node
+ Class      Number   Posterior
+ No              4  0.2857E+00
+ Yes            10  0.7143E+00
+ Number of training cases misclassified = 4
+ Predicted class is Yes
+ ----------------------------
+Node 953: Terminal node
+ Class      Number   Posterior
+ No              3  0.2143E+00
+ Yes            11  0.7857E+00
+ Number of training cases misclassified = 3
+ Predicted class is Yes
+ ----------------------------
+Node 477: Terminal node
+ Class      Number   Posterior
+ No            148  0.8916E+00
+ Yes            18  0.1084E+00
+ Number of training cases misclassified = 18
+ Predicted class is No
+ ----------------------------
+Node 239: Intermediate node
+ A case goes into Node 478 if BPSysAve <= 125.00000
+ BPSysAve mean = 129.24000
+ Class      Number   Posterior
+ No             10  0.4000E+00
+ Yes            15  0.6000E+00
+ Number of training cases misclassified = 10
+ Predicted class is Yes
+ ----------------------------
+Node 478: Terminal node
+ Class      Number   Posterior
+ No              1  0.7692E-01
+ Yes            12  0.9231E+00
+ Number of training cases misclassified = 1
+ Predicted class is Yes
+ ----------------------------
+Node 479: Terminal node
+ Class      Number   Posterior
+ No              9  0.7500E+00
+ Yes             3  0.2500E+00
+ Number of training cases misclassified = 3
+ Predicted class is No
+ ----------------------------
+Node 15: Terminal node
+ Class      Number   Posterior
+ No            667  0.9303E+00
+ Yes            50  0.6974E-01
+ Number of training cases misclassified = 50
+ Predicted class is No
+ ----------------------------
+ 
+ Classification matrix for training sample:
+ Predicted      True class
+ class             No       Yes
+ No              6669       426
+ Yes               67       317
+ Total           6736       743
+ 
+ Number of cases used for tree construction: 7479
+ Number misclassified: 493
+ Resubstitution estimate of mean misclassification cost: 0.65917903E-01
+ 
+ Observed and fitted values are stored in cls.fit
+ LaTeX code for tree is in cls.tex
+ Elapsed time in seconds: 18.890

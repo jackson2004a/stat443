@@ -1,0 +1,30 @@
+ For categorical variable splits, values not in training data go to the right
+  
+ Node 1: Age <= 52.500000
+   Node 2: BMI <= 36.905000 or NA
+     Node 4: No
+   Node 2: BMI > 36.905000
+     Node 5: Age <= 48.500000
+       Node 10: No
+     Node 5: Age > 48.500000 or NA
+       Node 11: Depressed = "Several"
+         Node 22: No
+       Node 11: Depressed /= "Several"
+         Node 23: 2.7160056 * AlcoholDay + Weight <= 155.57004
+           Node 46: No
+         Node 23: 2.7160056 * AlcoholDay + Weight > 155.57004 or NA
+           Node 47: Yes
+ Node 1: Age > 52.500000 or NA
+   Node 3: TotChol <= 4.2300000 or NA
+     Node 6: BMI <= 31.670000
+       Node 12: Race1 = "Hispanic", "White"
+         Node 24: BPDiaAve <= 64.500000
+           Node 48: HomeRooms <= 9.5000000 or NA
+             Node 96: HomeRooms <= 5.5000000
+               Node 192: 0.17666850E-01 * Pulse + HomeRooms <= 6.2190127
+                 Node 384: 0.15020673 * BPSysAve + BMI <= 48.342081
+                   Node 768: No
+                 Node 384: 0.15020673 * BPSysAve + BMI > 48.342081 or NA
+                   Node 769: Yes
+               Node 192: 0.17666850E-01 * Pulse + HomeRooms > 6.2190127 or NA
+                 Node 385: Yes

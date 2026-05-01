@@ -1,0 +1,372 @@
+ \documentclass{article}
+ % LaTeX file created by GUIDE version 46.1 on 04/26/26 at 20:07
+ %%%% Usage: latex cls.tex, dvips cls.tex, ps2pdf cls.tex
+ %%%% or: xelatex cls.tex
+ \usepackage{pstricks}
+ %%%% If using pdflatex, replace above line with \usepackage[pdf]{pstricks}
+ %%%% and use: pdflatex -shell-escape cls.tex
+ \usepackage{pstricks,pst-node,pst-tree}
+ \usepackage[a1paper,landscape,left=0.25in,right=0.25in,top=0.75in,bottom=0.75in]{geometry}
+ \usepackage[dvipsnames]{xcolor}
+ \usepackage{lscape}
+ \definecolor{wheat}{rgb}{0.96, 0.87, 0.7}
+ \definecolor{lightgray}{rgb}{0.9, 0.9, 0.9}
+ \definecolor{aqua}{rgb}{0.0, 1.0, 1.0}
+ \definecolor{mauve}{rgb}{0.88, 0.69, 1.0}
+ \definecolor{skyblue}{RGB}{86,180,233}
+ \definecolor{vermillion}{RGB}{213,94,0}
+ \definecolor{purple}{RGB}{204,121,167}
+ \definecolor{bluishgreen}{RGB}{0,158,115}
+ \pagestyle{empty}
+ \begin{document}
+ \begin{landscape}
+ \begin{center} \footnotesize
+\psset{linecolor=black,tnsep=1pt,tndepth=0cm,tnheight=0cm,treesep=.2cm,levelsep=40pt,radius=5pt,fillstyle=solid}
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{Age}}\\$\leq$\texttt{52.50}}}
+ }{
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{BMI}}\\$\leq_*$\texttt{36.91}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.97\\0.03}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{4259}}}
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{Age}}\\$\leq$\texttt{48.50}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.90\\0.10}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{442}}}
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V1}}\\=\texttt{\detokenize{Several}}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{1.00\\0.00}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{10}}}
+\pstree[treemode=D]{\TC[linecolor=blue]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{Weight}}\\ \texttt{+\detokenize{AlcoholDay}}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.86\\0.14}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{14}}}
+ \TC[fillcolor=green]
+    ~[tnpos=r]{\shortstack[r]{0.21\\0.79}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{34}}}
+   }
+   }
+   }
+   }
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{TotChol}}\\$\leq_*$\texttt{4.23}}}
+ }{
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{BMI}}\\$\leq$\texttt{31.67}}}
+ }{
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{Race1}}\\in $S_{1}$}}
+ }{
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{BPDiaAve}}\\$\leq$\texttt{64.50}}}
+ }{
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V2}}\\$\leq_*$\texttt{9.50}}}
+ }{
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V3}}\\$\leq$\texttt{5.50}}}
+ }{
+\pstree[treemode=D]{\TC[linecolor=blue]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V4}}\\ \texttt{+\detokenize{Pulse}}}}
+ }{
+\pstree[treemode=D]{\TC[linecolor=blue]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{BMI}}\\ \texttt{+\detokenize{BPSysAve}}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.90\\0.10}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{21}}}
+ \TC[fillcolor=green]
+    ~[tnpos=r]{\shortstack[r]{0.00\\1.00}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{7}}}
+   }
+ \TC[fillcolor=green]
+    ~[tnpos=r]{\shortstack[r]{0.00\\1.00}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{12}}}
+   }
+ \TC[fillcolor=red]
+    ~[tnpos=r]{\shortstack[r]{0.84\\0.16}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{70}}}
+   }
+ \TC[fillcolor=green]
+    ~[tnpos=r]{\shortstack[r]{0.17\\0.83}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{12}}}
+   }
+ \TC[fillcolor=red]
+    ~[tnpos=r]{\shortstack[r]{0.87\\0.13}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{187}}}
+   }
+  \pstree[treemode=D]{\TC[linecolor=gray]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V5}}\\=\texttt{\detokenize{None}}}}
+ }{
+  \pstree[treemode=D]{\TC[linecolor=gray]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V6}}\\=\texttt{\detokenize{Yes}}}}
+ }{
+  \pstree[treemode=D]{\TC[linecolor=gray]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{Weight}}\\$\leq$\texttt{73.40}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.68\\0.32}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{22}}}
+ \TC[fillcolor=green]
+    ~[tnpos=r]{\shortstack[r]{0.25\\0.75}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{12}}}
+   }
+  \pstree[treemode=D]{\TC[linecolor=brown]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V7}}\\$\leq$\texttt{6.50}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.87\\0.13}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{31}}}
+\pstree[treemode=D]{\TC[linecolor=blue]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{BMI}}\\ \texttt{+\detokenize{TotChol*}}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.93\\0.07}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{15}}}
+ \TC[fillcolor=green]
+    ~[tnpos=r]{\shortstack[r]{0.00\\1.00}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{8}}}
+   }
+   }
+   }
+ \TC[fillcolor=green]
+    ~[tnpos=r]{\shortstack[r]{0.41\\0.59}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{41}}}
+   }
+   }
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{Age}}\\$\leq$\texttt{57.50}}}
+ }{
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V8}}\\$\leq$\texttt{7.50}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.95\\0.05}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{37}}}
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{SmokeNow}}\\=\texttt{\detokenize{No}}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{1.00\\0.00}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{7}}}
+ \TC[fillcolor=green]
+    ~[tnpos=r]{\shortstack[r]{0.00\\1.00}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{14}}}
+   }
+   }
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V9}}\\=\texttt{\detokenize{Yes}}}}
+ }{
+  \pstree[treemode=D]{\TC[linecolor=gray]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{BPDiaAve}}\\$\leq$\texttt{49.50}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.90\\0.10}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{10}}}
+ \TC[fillcolor=green]
+    ~[tnpos=r]{\shortstack[r]{0.11\\0.89}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{57}}}
+   }
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V10}}\\in $S_{2}$}}
+ }{
+ \TC[fillcolor=green]
+    ~[tnpos=l]{\shortstack[r]{0.14\\0.86}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{29}}}
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V11}}\\=\texttt{\detokenize{Several}}}}
+ }{
+ \TC[fillcolor=green]
+    ~[tnpos=l]{\shortstack[r]{0.00\\1.00}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{9}}}
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V12}}\\in $S_{3}$}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.92\\0.08}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{25}}}
+  \pstree[treemode=D]{\TC[linecolor=brown]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V13}}\\$\leq$\texttt{35000}}}
+ }{
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{Pulse}}\\$\leq$\texttt{69}}}
+ }{
+ \TC[fillcolor=green]
+    ~[tnpos=l]{\shortstack[r]{0.29\\0.71}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{14}}}
+ \TC[fillcolor=red]
+    ~[tnpos=r]{\shortstack[r]{0.94\\0.06}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{16}}}
+   }
+\pstree[treemode=D]{\TC[linecolor=blue]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{Age}}\\ \texttt{+\detokenize{UrineVol1}}}}
+ }{
+ \TC[fillcolor=green]
+    ~[tnpos=l]{\shortstack[r]{0.06\\0.94}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{18}}}
+ \TC[fillcolor=red]
+    ~[tnpos=r]{\shortstack[r]{1.00\\0.00}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{7}}}
+   }
+   }
+   }
+   }
+   }
+   }
+   }
+   }
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V14}}\\$\leq$\texttt{1.59}}}
+ }{
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V15}}\\$\leq$\texttt{1.50}}}
+ }{
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{BPSysAve}}\\$\leq$\texttt{125.50}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.84\\0.16}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{115}}}
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{TotChol}}\\$\leq$\texttt{5.39}}}
+ }{
+  \pstree[treemode=D]{\TC[linecolor=brown]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V16}}\\in $S_{4}$}}
+ }{
+ \TC[fillcolor=green]
+    ~[tnpos=l]{\shortstack[r]{0.28\\0.72}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{18}}}
+  \pstree[treemode=D]{\TC[linecolor=brown]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V17}}\\=\texttt{\detokenize{Yes}}}}
+ }{
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V18}}\\$\leq$\texttt{50000}}}
+ }{
+ \TC[fillcolor=green]
+    ~[tnpos=l]{\shortstack[r]{0.11\\0.89}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{9}}}
+ \TC[fillcolor=red]
+    ~[tnpos=r]{\shortstack[r]{1.00\\0.00}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{11}}}
+   }
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{BPSysAve}}\\$\leq$\texttt{147.50}}}
+ }{
+\pstree[treemode=D]{\TC[linecolor=blue]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{Poverty}}\\ \texttt{+\detokenize{Pulse}}}}
+ }{
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{Weight}}\\$\leq$\texttt{80.20}}}
+ }{
+ \TC[fillcolor=green]
+    ~[tnpos=l]{\shortstack[r]{0.31\\0.69}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{13}}}
+ \TC[fillcolor=red]
+    ~[tnpos=r]{\shortstack[r]{0.92\\0.08}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{13}}}
+   }
+ \TC[fillcolor=green]
+    ~[tnpos=r]{\shortstack[r]{0.00\\1.00}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{16}}}
+   }
+ \TC[fillcolor=red]
+    ~[tnpos=r]{\shortstack[r]{1.00\\0.00}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{19}}}
+   }
+   }
+   }
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{TotChol}}\\$\leq$\texttt{6.72}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.87\\0.13}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{67}}}
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V19}}\\$\leq$\texttt{4.50}}}
+ }{
+ \TC[fillcolor=green]
+    ~[tnpos=l]{\shortstack[r]{0.00\\1.00}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{8}}}
+ \TC[fillcolor=red]
+    ~[tnpos=r]{\shortstack[r]{0.69\\0.31}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{13}}}
+   }
+   }
+   }
+   }
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{Pulse}}\\$\leq_*$\texttt{77}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.87\\0.13}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{726}}}
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V20}}\\$\leq$\texttt{4.50}}}
+ }{
+ \TC[fillcolor=green]
+    ~[tnpos=l]{\shortstack[r]{0.42\\0.58}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{12}}}
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V21}}\\$\leq_*$\texttt{4.50}}}
+ }{
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V22}}\\$\leq$\texttt{35000}}}
+ }{
+\pstree[treemode=D]{\TC[linecolor=blue]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{BMI}}\\ \texttt{+\detokenize{TotChol*}}}}
+ }{
+  \pstree[treemode=D]{\TC[linecolor=gray]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{V23}}\\in $S_{5}$}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.94\\0.06}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{35}}}
+\pstree[treemode=D]{\TC[linecolor=blue]~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{Age}}\\ \texttt{+\detokenize{Pulse}}}}
+ }{
+ \TC[fillcolor=red]
+    ~[tnpos=l]{\shortstack[r]{0.79\\0.21}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{28}}}
+ \TC[fillcolor=green]
+    ~[tnpos=r]{\shortstack[r]{0.29\\0.71}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{14}}}
+   }
+   }
+ \TC[fillcolor=green]
+    ~[tnpos=r]{\shortstack[r]{0.21\\0.79}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{14}}}
+   }
+ \TC[fillcolor=red]
+    ~[tnpos=r]{\shortstack[r]{0.89\\0.11}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{166}}}
+   }
+  \pstree[treemode=D]{\TC~[tnpos=l]{\shortstack[r]{\texttt{\detokenize{BPSysAve}}\\$\leq$\texttt{125}}}
+ }{
+ \TC[fillcolor=green]
+    ~[tnpos=l]{\shortstack[r]{0.08\\0.92}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{Yes}}}\\\emph{13}}}
+ \TC[fillcolor=red]
+    ~[tnpos=r]{\shortstack[r]{0.75\\0.25}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{12}}}
+   }
+   }
+   }
+   }
+   }
+ \TC[fillcolor=red]
+    ~[tnpos=r]{\shortstack[r]{0.93\\0.07}}
+    ~{\shortstack{\makebox[\width][c]{\texttt{\detokenize{No}}}\\\emph{717}}}
+ }
+ }
+ }
+ \end{center}
+GUIDE v.46.1 0.250-SE
+classification tree for predicting \texttt{\detokenize{Diabetes}} using
+estimated priors
+and unit misclassification costs.
+ % Tree constructed from 7479 observations
+ % and pruned from a tree with 230 terminal nodes.
+ % Maximum number of split levels is 15 and minimum node sample size is 7.
+At each split, an observation goes to the left branch 
+ if and only if the condition is satisfied.
+ An asterisk at a bivariate split indicates that missing values in either variable go to the left node.
+ Symbol `$\leq_*$' stands for `$\leq$ or missing'.
+\texttt{\detokenize{V1}} = \texttt{\detokenize{Depressed}}.
+\texttt{\detokenize{V2}} = \texttt{\detokenize{HomeRooms}}.
+\texttt{\detokenize{V3}} = \texttt{\detokenize{HomeRooms}}.
+\texttt{\detokenize{V4}} = \texttt{\detokenize{HomeRooms}}.
+\texttt{\detokenize{V5}} = \texttt{\detokenize{Depressed}}.
+\texttt{\detokenize{V6}} = \texttt{\detokenize{PhysActive}}.
+\texttt{\detokenize{V7}} = \texttt{\detokenize{SleepHrsNight}}.
+\texttt{\detokenize{V8}} = \texttt{\detokenize{SleepHrsNight}}.
+\texttt{\detokenize{V9}} = \texttt{\detokenize{SleepTrouble}}.
+\texttt{\detokenize{V10}} = \texttt{\detokenize{MaritalStatus}}.
+\texttt{\detokenize{V11}} = \texttt{\detokenize{Depressed}}.
+\texttt{\detokenize{V12}} = \texttt{\detokenize{Education}}.
+\texttt{\detokenize{V13}} = \texttt{\detokenize{HHIncomeMid}}.
+\texttt{\detokenize{V14}} = \texttt{\detokenize{DirectChol}}.
+\texttt{\detokenize{V15}} = \texttt{\detokenize{AlcoholYear}}.
+\texttt{\detokenize{V16}} = \texttt{\detokenize{MaritalStatus}}.
+\texttt{\detokenize{V17}} = \texttt{\detokenize{SleepTrouble}}.
+\texttt{\detokenize{V18}} = \texttt{\detokenize{HHIncomeMid}}.
+\texttt{\detokenize{V19}} = \texttt{\detokenize{HomeRooms}}.
+\texttt{\detokenize{V20}} = \texttt{\detokenize{SleepHrsNight}}.
+\texttt{\detokenize{V21}} = \texttt{\detokenize{AlcoholDay}}.
+\texttt{\detokenize{V22}} = \texttt{\detokenize{HHIncomeMid}}.
+\texttt{\detokenize{V23}} = \texttt{\detokenize{Education}}.
+ $S_{1}$ = \{\texttt{\detokenize{Hispanic}}, \texttt{\detokenize{White}}\}.
+ $S_{2}$ = \{\texttt{\detokenize{Divorced}}, \texttt{\detokenize{LivePartner}},
+ \texttt{\detokenize{Separated}}\}.
+ $S_{3}$ = \{\texttt{\detokenize{9_11th_Grade}}, \texttt{\detokenize{High_School}}\}.
+ $S_{4}$ = \{\texttt{\detokenize{Divorced}}, \texttt{\detokenize{LivePartner}},
+ \texttt{\detokenize{Separated}}\}.
+ $S_{5}$ = \{\texttt{\detokenize{9_11th_Grade}}, \texttt{\detokenize{High_School}}\}.
+ Splits at nodes drawn with \textbf{\textcolor{gray}{gray}} circles are not statistically significant.
+ Splits at nodes drawn with \textbf{\textcolor{brown}{brown}} circles are interaction splits.
+ Splits at nodes drawn with \textbf{\textcolor{blue}{blue}} circles are linear splits.
+Predicted class and sample size (in \emph{italics}) printed below each terminal node;
+class posterior probabilities for \texttt{\detokenize{Diabetes}} =
+ \texttt{\detokenize{No}} and \texttt{\detokenize{Yes}} beside node.
+ Second best split variable at root node is \texttt{\detokenize{BMI}}.
+ \end{landscape}
+ \end{document}
